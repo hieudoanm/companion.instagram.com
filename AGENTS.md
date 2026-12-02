@@ -4,7 +4,7 @@ Personal Instagram tools: a static Next.js landing page with a downloads
 section, plus **Instagram Downloader** — an open-source browser extension
 that saves images from instagram.com posts via the right-click context menu.
 
-## Repository layout
+## Structure
 
 ```text
 instagram.com/
@@ -75,7 +75,7 @@ Install the extension:
 - **Honesty in copy.** Do not claim Instagram features the public API cannot
   provide; document gaps explicitly.
 
-## Git
+## Git hooks
 
 - Husky hooks: `pre-commit` runs lint-staged (Prettier on staged
   JS/TS/JSON/Markdown/CSS/YAML), `commit-msg` enforces Conventional Commits
@@ -83,7 +83,7 @@ Install the extension:
 - Do not commit `out/`, `.next/`, `node_modules/`, `dist/`, `download/`, or
   coverage output.
 
-## Definition of done
+## Validation
 
 - [ ] `pnpm typecheck`, `pnpm lint`, and relevant `pnpm test` pass
 - [ ] `pnpm build` succeeds and new routes appear as static entries

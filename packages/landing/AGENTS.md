@@ -55,6 +55,11 @@ pnpm run typecheck
   sources with `rsvg-convert` — regenerate them when the SVGs change.
 - Do not commit `.next/`, `out/`, coverage output, or `*.tsbuildinfo`.
 
+## Validation
+
+`pnpm run lint` + `pnpm run typecheck` + `pnpm run build`
+(static export must produce `out/`).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

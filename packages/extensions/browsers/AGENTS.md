@@ -3,6 +3,13 @@
 Instagram image downloader browser extension. TypeScript, Manifest V3
 (Chromium) + V2 (Firefox) from one source, webpack dual build, vitest.
 
+## Structure
+
+- `src/` — background worker, content script, popup; shared logic in `lib/`
+  (`download.ts` DOM-free, `insta.ts` content-only, `messages.ts` actions)
+- `public/manifest/v2|v3/` — MV2 + MV3 manifests (kept in sync)
+- `dist/v2` + `dist/v3` — built bundles; `download/` — packaged artifacts
+
 ## Commands
 
 ```bash
@@ -34,3 +41,8 @@ make zip|xpi|crx      # package artifacts into download/
   collecting).
 - Keep `pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before
   committing; `pnpm build` runs prettier --write via prebuild.
+
+## Validation
+
+`pnpm lint:check` + `pnpm typecheck` + `pnpm test` clean; `make lint`
+(web-ext) on both builds before release.
