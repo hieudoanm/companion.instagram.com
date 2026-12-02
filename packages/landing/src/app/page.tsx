@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 const FEATURES: Feature[] = [
   {
     title: 'Right-click to download',
-    body: 'A "Download Instagram image" entry appears in the context menu on any image at instagram.com — posts, reels covers, profile pictures, DMs.',
+    body: '"Download Instagram image" and "Download Instagram video" entries appear in the context menu on any media at instagram.com — posts, reels, profile pictures, DMs.',
     icon: PiDownloadSimple,
   },
   {
     title: 'Full resolution',
-    body: 'The extension parses srcset and picks the largest available variant instead of saving the compressed thumbnail the page displays.',
+    body: 'For images the extension parses srcset and picks the largest variant; for videos it grabs the direct MP4/WebM source instead of a compressed preview.',
     icon: PiImages,
   },
   {
@@ -40,16 +40,18 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Sensible filenames',
-    body: 'Downloads are named after the post shortcode (instagram-CxYz123.jpg) and uniquified automatically on conflicts.',
+    body: 'Downloads are grouped under Instagram/<post>/ and numbered (01.jpg, 02.mp4), uniquified automatically on conflicts.',
     icon: PiBrowser,
   },
 ];
 
 const DEMO_LINES = [
-  '$ right-click any Instagram image',
+  '$ right-click any Instagram media',
   '▸ Download Instagram image',
-  '→ instagram-CxYz123.jpg · 2160×3840 · queued',
-  '→ instagram-DaBc456.jpg · 1080×1350 · queued',
+  '▸ Download Instagram video',
+  '▸ Download media in this post',
+  '→ Instagram/CxYz123/01.jpg · 2160×3840 · queued',
+  '→ Instagram/CxYz123/02.mp4 · reel · queued',
   'done — 2 files saved to ~/Downloads/Instagram/',
 ];
 
@@ -59,11 +61,11 @@ const HomePage: FC = () => {
       <Hero
         title={
           <>
-            Save <span className="text-primary">Instagram</span> images in full
-            resolution
+            Save <span className="text-primary">Instagram</span> photos &amp;
+            videos in full quality
           </>
         }
-        description='A tiny browser extension that adds a "Download Instagram image" option to the right-click menu — grab the highest-quality version of any photo or reel cover, straight to your downloads folder.'
+        description='A tiny browser extension that adds "Download Instagram image" and "Download Instagram video" options to the right-click menu — grab the highest-quality version of any photo, reel or story media, straight to your downloads folder.'
         primary={{ label: 'Get the extension', href: '/downloads/' }}
         secondary={{
           label: 'View on GitHub',

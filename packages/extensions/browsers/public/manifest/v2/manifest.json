@@ -1,7 +1,7 @@
 {
   "name": "Instagram Downloader",
   "version": "0.0.1",
-  "description": "Download images from Instagram posts: right-click a post or use the context menu to save every image in the carousel.",
+  "description": "Download images and videos from Instagram: right-click a post or use the context menu to save every image and video in the carousel.",
   "author": "Hieu Doan",
   "icons": {
     "16": "icons/16x16.png",

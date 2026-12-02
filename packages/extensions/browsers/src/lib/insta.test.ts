@@ -110,3 +110,82 @@ describe('collectPostAtPoint', () => {
     expect(result?.images).toHaveLength(2);
   });
 });
+
+describe('video collection', () => {
+  const makeVideo = (attrs: Record<string, string>): HTMLVideoElement => {
+    const video = document.createElement('video');
+    for (const [k, v] of Object.entries(attrs)) video.setAttribute(k, v);
+    stubRect(video);
+    return video;
+  };
+
+  it('collects video src and <source> children with kind video', async () => {
+    document.body.innerHTML = '';
+    const article = document.createElement('article');
+    const a = document.createElement('a');
+    a.setAttribute('href', '/reel/REEL123/');
+    article.appendChild(a);
+
+    const v1 = makeVideo({ src: 'https://cdn.example.com/clip.mp4' });
+    const v2 = makeVideo({});
+    const source = document.createElement('source');
+    source.setAttribute('src', 'https://cdn.example.com/clip2.webm');
+    v2.appendChild(source);
+    const blob = makeVideo({ src: 'blob:https://www.instagram.com/abc' });
+
+    article.appendChild(v1);
+    article.appendChild(v2);
+    article.appendChild(blob);
+    document.body.appendChild(article);
+
+    const { collectPageImages } = await import('./insta');
+    const result = collectPageImages();
+
+    expect(result.slug).toBe('REEL123');
+    expect(result.images).toEqual([
+      { url: 'https://cdn.example.com/clip.mp4', kind: 'video' },
+      { url: 'https://cdn.example.com/clip2.webm', kind: 'video' },
+    ]);
+  });
+
+  it('collectVideoAtPoint returns the video under the point', async () => {
+    document.body.innerHTML = `
+      <article>
+        <a href="/p/VID1/"></a>
+        <video src="https://cdn.example.com/reel.mp4"></video>
+      </article>`;
+    const video = document.querySelector('video')!;
+    stubRect(video);
+    document.elementFromPoint = () => video;
+
+    const { collectVideoAtPoint } = await import('./insta');
+    const result = collectVideoAtPoint(10, 10);
+
+    expect(result?.slug).toBe('VID1');
+    expect(result?.images).toEqual([
+      { url: 'https://cdn.example.com/reel.mp4', kind: 'video' },
+    ]);
+  });
+
+  it('collectPostAtPoint mixes images and videos in DOM order', async () => {
+    document.body.innerHTML = `
+      <article>
+        <a href="/p/MIX1/"></a>
+        <img src="https://cdn.example.com/first.jpg">
+        <video src="https://cdn.example.com/mid.mp4"></video>
+        <img src="https://cdn.example.com/last.jpg">
+      </article>`;
+    const article = document.querySelector('article')!;
+    document.elementFromPoint = () => article;
+
+    const { collectPostAtPoint } = await import('./insta');
+    const result = collectPostAtPoint(5, 5);
+
+    expect(result?.images.map((i) => i.kind)).toEqual([
+      'image',
+      'video',
+      'image',
+    ]);
+    expect(result?.images[1].url).toBe('https://cdn.example.com/mid.mp4');
+  });
+});

@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "instagram.com — Instagram image downloader",
+  "name": "instagram.com — Instagram media downloader",
   "short_name": "IG Downloader",
-  "description": "A browser extension that downloads the highest-resolution version of Instagram images via the right-click menu.",
+  "description": "A browser extension that downloads the highest-quality version of Instagram images and videos via the right-click menu.",
   "lang": "en-US",
   "dir": "ltr",
   "start_url": "/",

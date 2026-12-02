@@ -1,4 +1,5 @@
 const IMAGE_EXTENSIONS = /\.(jpe?g|png|webp|gif|avif)(?:[?#].*)?$/i;
+const VIDEO_EXTENSIONS = /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i;
 
 /**
  * Parse an HTML `srcset` attribute and return the candidate with the
@@ -50,6 +51,18 @@ export const imageExtension = (url: string): string | null => {
   try {
     const { pathname } = new URL(url);
     const match = IMAGE_EXTENSIONS.exec(pathname);
+    return match ? match[1].toLowerCase() : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Image or video extension from a URL path — Instagram CDN URLs often carry one. */
+export const mediaExtension = (url: string): string | null => {
+  try {
+    const { pathname } = new URL(url);
+    const match =
+      IMAGE_EXTENSIONS.exec(pathname) ?? VIDEO_EXTENSIONS.exec(pathname);
     return match ? match[1].toLowerCase() : null;
   } catch {
     return null;

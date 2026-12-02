@@ -7,12 +7,13 @@ export interface CollectRequest {
   action: typeof COLLECT_AT_POINT_ACTION | typeof COLLECT_PAGE_ACTION;
   x?: number;
   y?: number;
-  scope?: 'image' | 'post';
+  scope?: 'image' | 'video' | 'post';
 }
 
 export interface ImageItem {
   url: string;
   alt?: string;
+  kind?: 'image' | 'video';
 }
 
 export interface CollectResult {

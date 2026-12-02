@@ -4,6 +4,7 @@ import {
   bestSrcsetUrl,
   buildFilename,
   imageExtension,
+  mediaExtension,
   sanitizeSlug,
   slugFromUrl,
 } from './download';
@@ -93,6 +94,20 @@ describe('sanitizeSlug', () => {
   it('falls back to post for empty input', () => {
     expect(sanitizeSlug('')).toBe('post');
     expect(sanitizeSlug('!!!')).toBe('post');
+  });
+});
+
+describe('mediaExtension', () => {
+  it('detects video extensions', () => {
+    expect(mediaExtension('https://cdn.example.com/v/clip.mp4')).toBe('mp4');
+    expect(mediaExtension('https://cdn.example.com/v/clip.WEBM?oh=1')).toBe(
+      'webm'
+    );
+    expect(mediaExtension('https://cdn.example.com/v/clip.mov')).toBe('mov');
+  });
+
+  it('still detects image extensions', () => {
+    expect(mediaExtension('https://cdn.example.com/p/photo.jpg')).toBe('jpg');
   });
 });
 

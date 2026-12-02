@@ -16,9 +16,7 @@ const LOGO =
   process.env.NODE_ENV === 'production'
     ? '/instagram.com/logo.svg'
     : '/logo.svg';
-const NAV_LINKS = [
-  { label: 'Downloads', href: '/downloads/', icon: 'download' },
-];
+const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? siteUrl),
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+    'A browser extension that adds "Download Instagram image" and "Download Instagram video" options to the right-click menu, saving the highest-quality version of any media on instagram.com.',
   manifest: `${BASE}/manifest.json`,
   icons: {
     icon: [
@@ -40,9 +38,11 @@ export const metadata: Metadata = {
   keywords: [
     'Instagram',
     'image downloader',
+    'video downloader',
     'browser extension',
     'instagram.com',
     'save Instagram photos',
+    'save Instagram reels',
   ],
   authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm' }],
   category: 'utilities',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteName} — ${siteTagline}`,
     description:
-      'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+      'A browser extension that adds "Download Instagram image" and "Download Instagram video" options to the right-click menu, saving the highest-quality version of any media on instagram.com.',
     url: siteUrl,
     type: 'website',
     siteName,
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: `${siteName} — ${siteTagline}`,
     description:
-      'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+      'A browser extension that adds "Download Instagram image" and "Download Instagram video" options to the right-click menu, saving the highest-quality version of any media on instagram.com.',
   },
 };
 
@@ -91,10 +91,10 @@ const JSON_LD = {
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Instagram Image Downloader',
+      name: 'Instagram Media Downloader',
       applicationCategory: 'BrowserApplication',
       description:
-        'Browser extension that downloads the highest-resolution version of Instagram images via the right-click context menu.',
+        'Browser extension that downloads the highest-quality version of Instagram images and videos via the right-click context menu.',
       url: siteUrl,
       codeRepository: GITHUB,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -124,7 +124,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
         <main className="flex-1">{children}</main>
         <Footer
           name="instagram.com"
-          tagline="Instagram image downloader · MIT"
+          tagline="Instagram media downloader · MIT"
           githubUrl={GITHUB}
         />
       </body>

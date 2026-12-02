@@ -17,6 +17,36 @@ const isRenderableImage = (img: HTMLImageElement): boolean => {
   );
 };
 
+const hasUsableSize = (el: Element): boolean => {
+  const rect = el.getBoundingClientRect();
+  return rect.width > 1 && rect.height > 1;
+};
+
+const isHttpUrl = (url: string): boolean =>
+  url.startsWith('https://') || url.startsWith('http://');
+
+/**
+ * Best downloadable URL for a <video>: prefer the resolved/current source,
+ * then <source> children, then the src attribute. Blob: and data: URLs are
+ * session-bound and cannot be fetched by chrome.downloads — skip them.
+ */
+export const bestVideoUrl = (video: HTMLVideoElement): string => {
+  const candidates = [
+    video.currentSrc,
+    video.src,
+    ...Array.from(video.querySelectorAll('source')).map(
+      (s) => s.getAttribute('src') ?? ''
+    ),
+  ];
+  for (const url of candidates) {
+    if (isHttpUrl(url)) return url;
+  }
+  return '';
+};
+
+const isRenderableVideo = (video: HTMLVideoElement): boolean =>
+  hasUsableSize(video) && bestVideoUrl(video) !== '';
+
 /**
  * Find the smallest post-sized container around `element`: the closest
  * article/li, falling back to the element's own post link ancestor.
@@ -41,22 +71,38 @@ const slugForContainer = (container: Element): string => {
   return slugFromUrl(href);
 };
 
-const collectImagesIn = (root: ParentNode): ImageItem[] => {
+/**
+ * Collect every renderable image and video inside `root`, in DOM order.
+ * Videos are tagged kind:'video' so the downloader picks the right
+ * extension/default filename.
+ */
+const collectMediaIn = (root: ParentNode): ImageItem[] => {
   const seen = new Set<string>();
   const items: ImageItem[] = [];
 
-  for (const img of root.querySelectorAll('img')) {
-    if (!isRenderableImage(img)) continue;
-    const url = bestImageUrl(img);
-    if (!url || seen.has(url)) continue;
-    seen.add(url);
-    items.push({ url, alt: img.alt || undefined });
+  const push = (item: ImageItem) => {
+    if (seen.has(item.url)) return;
+    seen.add(item.url);
+    items.push(item);
+  };
+
+  for (const el of root.querySelectorAll('img, video')) {
+    if (el instanceof HTMLImageElement) {
+      if (!isRenderableImage(el)) continue;
+      const url = bestImageUrl(el);
+      if (!url) continue;
+      push({ url, alt: el.alt || undefined, kind: 'image' });
+    } else if (el instanceof HTMLVideoElement) {
+      if (!isRenderableVideo(el)) continue;
+      const url = bestVideoUrl(el);
+      push({ url, kind: 'video' });
+    }
   }
 
   return items;
 };
 
-/** Collect every renderable image inside the post at viewport coords. */
+/** Collect every renderable image/video inside the post at viewport coords. */
 export const collectPostAtPoint = (
   x: number,
   y: number
@@ -65,7 +111,7 @@ export const collectPostAtPoint = (
   if (!element) return null;
 
   const container = postContainerFor(element);
-  const images = collectImagesIn(container);
+  const images = collectMediaIn(container);
   if (images.length === 0) return null;
 
   return { images, slug: slugForContainer(container) };
@@ -85,12 +131,31 @@ export const collectImageAtPoint = (
 
   const container = postContainerFor(img);
   return {
-    images: [{ url, alt: img.alt || undefined }],
+    images: [{ url, alt: img.alt || undefined, kind: 'image' }],
     slug: slugForContainer(container),
   };
 };
 
-/** Collect images from every post/article currently rendered on the page. */
+/** Collect the single video under viewport coords (context "video"). */
+export const collectVideoAtPoint = (
+  x: number,
+  y: number
+): CollectResult | null => {
+  const element = document.elementFromPoint(x, y);
+  const video = element?.closest('video');
+  if (!(video instanceof HTMLVideoElement)) return null;
+
+  const url = bestVideoUrl(video);
+  if (!url) return null;
+
+  const container = postContainerFor(video);
+  return {
+    images: [{ url, kind: 'video' }],
+    slug: slugForContainer(container),
+  };
+};
+
+/** Collect media from every post/article currently rendered on the page. */
 export const collectPageImages = (): CollectResult => {
   const containers = document.querySelectorAll(POST_CONTAINER_SELECTOR);
   const seen = new Set<string>();
@@ -99,13 +164,13 @@ export const collectPageImages = (): CollectResult => {
 
   for (const container of containers) {
     if (!slug) slug = slugForContainer(container);
-    for (const item of collectImagesIn(container)) {
+    for (const item of collectMediaIn(container)) {
       if (seen.has(item.url)) continue;
       seen.add(item.url);
       images.push(item);
     }
   }
 
-  log.info(`page collect: ${images.length} image(s)`);
+  log.info(`page collect: ${images.length} media item(s)`);
   return { images, slug };
 };

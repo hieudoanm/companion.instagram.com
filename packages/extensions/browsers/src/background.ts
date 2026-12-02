@@ -10,12 +10,13 @@ import type {
   DownloadRequest,
   ImageItem,
 } from './lib/messages';
-import { buildFilename, imageExtension } from './lib/download';
+import { buildFilename, mediaExtension } from './lib/download';
 import { createLogger } from './utils/log';
 
 const log = createLogger('Background:');
 
 const MENU_IMAGE_ID = 'instagram-downloader-image';
+const MENU_VIDEO_ID = 'instagram-downloader-video';
 const MENU_POST_ID = 'instagram-downloader-post';
 const INSTAGRAM_MATCHES = [
   'https://www.instagram.com/*',
@@ -35,7 +36,8 @@ const downloadImages = async (
 
   let queued = 0;
   for (const [index, item] of images.entries()) {
-    const ext = imageExtension(item.url) ?? 'jpg';
+    const fallback = item.kind === 'video' ? 'mp4' : 'jpg';
+    const ext = mediaExtension(item.url) ?? fallback;
     try {
       await chrome.downloads.download({
         url: item.url,
@@ -72,7 +74,11 @@ const handleContextMenuClick = async (
   if (!(await isEnabled()) || !tab?.id) return;
 
   const scope =
-    info.menuItemId === MENU_IMAGE_ID ? ('image' as const) : ('post' as const);
+    info.menuItemId === MENU_IMAGE_ID
+      ? ('image' as const)
+      : info.menuItemId === MENU_VIDEO_ID
+        ? ('video' as const)
+        : ('post' as const);
   const collected = await collectFromTab(tab.id, {
     action: COLLECT_AT_POINT_ACTION,
     scope,
@@ -83,11 +89,19 @@ const handleContextMenuClick = async (
   // Fallback: the content script may not have recorded the click point
   // (e.g. menu opened before injection finished) — use the raw srcUrl.
   if (images.length === 0 && info.srcUrl) {
-    images = [{ url: info.srcUrl }];
+    images = [
+      {
+        url: info.srcUrl,
+        kind:
+          info.menuItemId === MENU_VIDEO_ID || info.mediaType === 'video'
+            ? ('video' as const)
+            : ('image' as const),
+      },
+    ];
   }
 
   if (images.length === 0) {
-    log.warn('context menu: no images collected');
+    log.warn('context menu: no media collected');
     return;
   }
 
@@ -104,9 +118,15 @@ const setupContextMenus = (): void => {
       documentUrlPatterns: INSTAGRAM_MATCHES,
     });
     chrome.contextMenus.create({
+      id: MENU_VIDEO_ID,
+      title: 'Download Instagram video',
+      contexts: ['video'],
+      documentUrlPatterns: INSTAGRAM_MATCHES,
+    });
+    chrome.contextMenus.create({
       id: MENU_POST_ID,
-      title: 'Download images in this post',
-      contexts: ['page', 'image'],
+      title: 'Download media in this post',
+      contexts: ['page', 'image', 'video'],
       documentUrlPatterns: INSTAGRAM_MATCHES,
     });
   });

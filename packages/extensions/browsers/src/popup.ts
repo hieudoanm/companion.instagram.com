@@ -49,19 +49,19 @@ const sendToActiveTab = <T>(message: unknown): Promise<T | null> =>
 
 const downloadPageImages = async (): Promise<void> => {
   downloadPageBtn.disabled = true;
-  setStatus('Scanning page for images…');
+  setStatus('Scanning page for media…');
 
   const collected = await sendToActiveTab<CollectResult>({
     action: COLLECT_PAGE_ACTION,
   });
 
   if (!collected || collected.images.length === 0) {
-    setStatus('No images found — open an Instagram post first.', true);
+    setStatus('No media found — open an Instagram post first.', true);
     downloadPageBtn.disabled = false;
     return;
   }
 
-  setStatus(`Queueing ${collected.images.length} image(s)…`);
+  setStatus(`Queueing ${collected.images.length} item(s)…`);
 
   const response = await new Promise<{ queued?: number } | null>((resolve) => {
     const request: DownloadRequest = {

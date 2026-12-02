@@ -8,6 +8,7 @@ import {
   collectImageAtPoint,
   collectPageImages,
   collectPostAtPoint,
+  collectVideoAtPoint,
 } from './lib/insta';
 import { createLogger } from './utils/log';
 
@@ -61,10 +62,12 @@ chrome.runtime.onMessage.addListener(
     const result =
       message.scope === 'image'
         ? collectImageAtPoint(point.x, point.y)
-        : collectPostAtPoint(point.x, point.y);
+        : message.scope === 'video'
+          ? collectVideoAtPoint(point.x, point.y)
+          : collectPostAtPoint(point.x, point.y);
 
     if (!result) {
-      log.warn(`no images found at ${point.x},${point.y}`);
+      log.warn(`no media found at ${point.x},${point.y}`);
       sendResponse({ images: [], slug: '' } satisfies CollectResult);
       return;
     }

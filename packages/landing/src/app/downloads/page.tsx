@@ -19,7 +19,7 @@ import { repositoryUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Downloads',
   description:
-    'Download the Instagram image downloader extension for Chrome, Edge, Brave, Firefox, and other Chromium or Gecko browsers.',
+    'Download the Instagram photo and video downloader extension for Chrome, Edge, Brave, Firefox, and other Chromium or Gecko browsers.',
   alternates: { canonical: '/downloads/' },
 };
 
