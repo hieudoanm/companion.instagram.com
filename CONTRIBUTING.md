@@ -1,7 +1,7 @@
 # Contributing to instagram.com
 
-Thanks for contributing to the instagram.com project — a personal Instagram
-stats site, mini-apps, and browser tools.
+Thanks for contributing to the instagram.com project — an Instagram image
+downloader browser extension and its landing site.
 
 ## Repository layout
 

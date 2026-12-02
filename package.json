@@ -2,16 +2,16 @@
   "name": "@instagram.com/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "instagram.com — personal Instagram stats, insights, and tools",
+  "description": "instagram.com — Instagram image downloader browser extension and landing site",
   "license": "MIT",
   "author": {
-    "name": "Hieu Doan",
+    "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",
     "url": "https://hieudoanm.github.io"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": "26.13.1"
+    "node": "26.14.0"
   },
   "scripts": {
     "dev": "turbo run dev",

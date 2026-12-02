@@ -52,7 +52,7 @@ Install the extension:
 
 ```bash
 ./scripts/install.sh [--chrome|--firefox|--legacy|--all] [DEST]   # prebuilt release artifacts
-./scripts/install-local.sh [--chrome|--firefox] [DEST]            # builds from this checkout
+./scripts/install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]  # builds from this checkout
 ```
 
 ## Conventions

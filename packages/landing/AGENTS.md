@@ -25,8 +25,8 @@ pnpm run typecheck
 - `src/components/molecules/` — shared components (`Navbar`, `Hero`, `Features`,
   `CTA`, `Footer`, `SectionHead`, `Terminal`, `ThemeToggle`). These files are
   **byte-identical across all `hieudoanm/*/packages/landing` repos** (only the
-  theme names in `ThemeToggle` differ per repo) — do not fork them; pass
-  content via props instead.
+  theme names in `ThemeToggle` differ per repo) — do not fork them; pass content
+  via props instead.
 - `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `instagram`
   light/dark themes.
 - `src/lib/site.ts` — repository URL, site URL (`NEXT_PUBLIC_SITE_URL`), name,
@@ -35,8 +35,10 @@ pnpm run typecheck
   Artifact names must stay in sync with `packages/extensions/browsers/Makefile`
   (`instagram-downloader-v2|v3.{zip,xpi,crx}`).
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`/`og.svg`,
-  `robots.txt`, `llms.txt`, `humans.txt`, `manifest.json`, `sitemap.xml`,
-  served under `/instagram.com/` in production.
+  `robots.txt`, `llms.txt`, `humans.txt`, `manifest.json`, served under
+  `/instagram.com/` in production.
+- `src/app/sitemap.ts` — generates `/sitemap.xml` at build time; do not also
+  keep a static `public/sitemap.xml` (they would collide).
 
 ## Conventions
 
@@ -57,8 +59,15 @@ pnpm run typecheck
 
 ## This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+This version has breaking changes — APIs, conventions, and file structure may
+all differ from your training data. Read the relevant guide in
+`node_modules/next/dist/docs/` (resolved from this file's directory; in
+monorepos the `next` package may not be visible from the repo root) before
+writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This block is written and re-added by `next dev` — verify at
+`node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a
+diff only re-creates the uncommitted change; committing it with your work keeps
+the tree clean.
 
 <!-- END:nextjs-agent-rules -->

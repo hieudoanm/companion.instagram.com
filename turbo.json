@@ -3,7 +3,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "build/**", "out/**", "*.vsix"]
+      "outputs": ["dist/**", "build/**", "out/**", "download/**", "*.vsix"]
     },
     "dev": {
       "cache": false,

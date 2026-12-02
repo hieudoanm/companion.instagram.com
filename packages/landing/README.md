@@ -1,7 +1,8 @@
 # @instagram/landing
 
-Static landing site for [instagram.com](https://hieudoanm.github.io/instagram.com/) —
-promotes the Instagram Downloader browser extension and hosts the downloads page.
+Static landing site for
+[instagram.com](https://hieudoanm.github.io/instagram.com/) — promotes the
+Instagram Downloader browser extension and hosts the downloads page.
 
 Next.js 16 App Router, static export (`output: "export"`), Tailwind CSS v4 +
 DaisyUI 5, deployed to GitHub Pages under `/instagram.com/`.
@@ -19,6 +20,6 @@ pnpm test       # vitest
 
 ## Routes
 
-- `/` — product page (hero, features, how-it-works, CTA)
-- `/downloads/` — extension artifacts for Chromium (MV3) and Firefox (MV2)
+- `/` — product page (hero, features, CTA)
+- `/downloads/` — extension artifacts for Chromium (MV3) and Firefox (MV2/MV3)
 - `/sitemap.xml` — generated from `src/app/sitemap.ts`

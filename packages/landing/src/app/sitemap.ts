@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
 
+import { siteUrl } from '@/lib/site';
+
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/instagram.com/';
-
 const sitemap = (): MetadataRoute.Sitemap => [
-  { url: `${SITE_URL}`, changeFrequency: 'weekly', priority: 1 },
+  { url: `${siteUrl}/`, changeFrequency: 'weekly', priority: 1 },
   {
-    url: `${SITE_URL}downloads/`,
+    url: `${siteUrl}/downloads/`,
     changeFrequency: 'monthly',
     priority: 0.8,
   },

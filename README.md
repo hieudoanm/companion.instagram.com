@@ -1,8 +1,8 @@
 # instagram.com
 
-Personal Instagram stats, insights, and tools — a static Next.js landing
-page plus browser extensions, in the same layout as the sibling
-`chess.com` repository.
+Instagram image downloader — a browser extension that saves images from
+instagram.com posts via the right-click context menu, plus a static Next.js
+landing page with a downloads section.
 
 ## Repository layout
 
@@ -11,10 +11,9 @@ instagram.com/
 ├── packages/
 │   ├── landing/                  # Next.js static-export site → GitHub Pages
 │   └── extensions/
-│       └── browsers/             # browser extensions
+│       └── browsers/             # Instagram Downloader (webpack, MV2 + MV3)
 ├── assets/                       # canonical branding/demo asset sources
-├── scripts/                      # install helpers
-└── mars/                         # executable .mars notebooks (when added)
+└── scripts/                      # install.sh / install-local.sh for the extension
 ```
 
 ## Commands
@@ -31,11 +30,20 @@ pnpm test           # vitest per package
 pnpm format         # prettier --write
 ```
 
+Extension specifics: see `packages/extensions/browsers/README.md` and
+`packages/extensions/browsers/AGENTS.md`.
+
 ## Conventions
 
 - Static export only for the landing package (`output: "export"`).
+- `basePath`/`assetPrefix` are `/instagram.com` in production builds.
 - Canonical images live in `assets/`; `assets/svg-to-png.sh` renders PNGs and
   `assets/sync-assets.sh` publishes branding into `packages/landing/public/`.
 - Husky hooks: `pre-commit` runs lint-staged (Prettier), `commit-msg`
   enforces Conventional Commits via commitlint.
-- Do not commit `out/`, `.next/`, `node_modules/`, or generated payloads.
+- Do not commit `out/`, `.next/`, `node_modules/`, `dist/`, `download/`, or
+  generated payloads.
+
+## License
+
+[MIT](LICENSE)
