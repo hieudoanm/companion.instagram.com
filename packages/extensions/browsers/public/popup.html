@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <span class="brand-name">instagram</span>
+        <span class="brand-tag">downloader __BUILD_VERSION__</span>
+      </div>
+    </div>
+
+    <main class="pane">
+      <section class="card">
+        <h2 class="card-title">Downloader</h2>
+        <p class="hint">
+          Right-click an image or post on instagram.com and pick a download
+          item from the context menu — or grab everything on this page.
+        </p>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="enabledToggle" checked />
+          <span>Enabled</span>
+        </label>
+
+        <button id="downloadPageBtn" class="btn primary" type="button">
+          Download all images on this page
+        </button>
+
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">How it works</h2>
+        <ul class="steps">
+          <li>Open an Instagram post.</li>
+          <li>Right-click an image → <em>Download Instagram image</em>.</li>
+          <li>
+            Right-click anywhere in the post →
+            <em>Download images in this post</em> saves the whole carousel.
+          </li>
+          <li>Files land in <code>Downloads/Instagram/&lt;post&gt;/</code>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
