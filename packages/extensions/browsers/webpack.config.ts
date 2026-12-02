@@ -74,11 +74,7 @@ export default [
             from: 'public',
             to: '.',
             globOptions: {
-              ignore: [
-                '**/manifest/**',
-                '**/rules.json',
-                '**/popup.html',
-              ],
+              ignore: ['**/manifest/**', '**/rules.json', '**/popup.html'],
             },
           },
           ...versionHtmlPatterns,

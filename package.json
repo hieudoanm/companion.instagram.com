@@ -20,6 +20,10 @@
     "test": "turbo run test --concurrency=1",
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
+    "extension:build": "pnpm --filter @instagram/browser build",
+    "extension:package": "pnpm --filter @instagram/browser build",
+    "landing:build": "pnpm --filter @instagram/landing build",
+    "landing:dev": "pnpm --filter @instagram/landing dev",
     "prepare": "husky || true"
   },
   "lint-staged": {

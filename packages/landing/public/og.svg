@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#F77737"/>
+      <stop offset="0.35" stop-color="#E1306C"/>
+      <stop offset="0.65" stop-color="#833AB4"/>
+      <stop offset="1" stop-color="#405DE6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0f0a13"/>
+  <g transform="translate(510 215) scale(2.8)">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
+    <rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="32" cy="32" r="8" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="45" cy="19" r="3" fill="#fff"/>
+  </g>
+  <text x="600" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="64" font-weight="700" fill="#f5eef5">instagram.com</text>
+  <text x="600" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" fill="#a89bb0">Instagram Downloader — right-click, save, done.</text>
+</svg>

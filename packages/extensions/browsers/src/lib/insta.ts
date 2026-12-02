@@ -4,8 +4,7 @@ import { createLogger } from '../utils/log';
 
 const log = createLogger('Insta:');
 
-const POST_LINK_SELECTOR =
-  'a[href*="/p/"], a[href*="/reel/"], a[href*="/tv/"]';
+const POST_LINK_SELECTOR = 'a[href*="/p/"], a[href*="/reel/"], a[href*="/tv/"]';
 const POST_CONTAINER_SELECTOR = 'article, li, [role="article"]';
 
 const isRenderableImage = (img: HTMLImageElement): boolean => {

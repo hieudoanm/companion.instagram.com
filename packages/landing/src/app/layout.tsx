@@ -1,0 +1,135 @@
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import type { FC, ReactNode } from 'react';
+import Footer from '@/components/molecules/Footer';
+import Navbar from '@/components/molecules/Navbar';
+import { siteName, siteTagline, siteUrl } from '@/lib/site';
+import './globals.css';
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('instagram-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'instagram-dark':'instagram';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+
+const inter = Inter({ subsets: ['latin'] });
+
+const GITHUB = 'https://github.com/hieudoanm/instagram.com';
+const BASE = process.env.NODE_ENV === 'production' ? '/instagram.com' : '';
+const LOGO =
+  process.env.NODE_ENV === 'production'
+    ? '/instagram.com/logo.svg'
+    : '/logo.svg';
+const NAV_LINKS = [
+  { label: 'Downloads', href: '/downloads/', icon: 'download' },
+];
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? siteUrl),
+  title: {
+    default: `${siteName} — ${siteTagline}`,
+    template: `%s | ${siteName}`,
+  },
+  description:
+    'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+  manifest: `${BASE}/manifest.json`,
+  icons: {
+    icon: [
+      { url: `${BASE}/favicon.ico`, sizes: '16x16 32x32 48x48 256x256' },
+      { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' },
+      { url: `${BASE}/logo.svg`, type: 'image/svg+xml' },
+    ],
+    apple: [{ url: `${BASE}/logo.png`, sizes: '420x420' }],
+  },
+  keywords: [
+    'Instagram',
+    'image downloader',
+    'browser extension',
+    'instagram.com',
+    'save Instagram photos',
+  ],
+  authors: [{ name: 'hieudoan', url: 'https://github.com/hieudoanm' }],
+  category: 'utilities',
+  alternates: {
+    languages: {
+      en: siteUrl,
+      'x-default': siteUrl,
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    title: `${siteName} — ${siteTagline}`,
+    description:
+      'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+    url: siteUrl,
+    type: 'website',
+    siteName,
+    images: [`${BASE}/og.png`],
+  },
+  twitter: {
+    card: 'summary',
+    title: `${siteName} — ${siteTagline}`,
+    description:
+      'A browser extension that adds a "Download Instagram image" option to the right-click menu, saving the highest-resolution version of any image on instagram.com.',
+  },
+};
+
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: siteName,
+      url: siteUrl,
+      description: siteTagline,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Instagram Image Downloader',
+      applicationCategory: 'BrowserApplication',
+      description:
+        'Browser extension that downloads the highest-resolution version of Instagram images via the right-click context menu.',
+      url: siteUrl,
+      codeRepository: GITHUB,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
+const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
+  return (
+    <html
+      lang="en"
+      data-theme="instagram"
+      suppressHydrationWarning
+      className={`h-full scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
+      <body className="flex min-h-full flex-col">
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
+        <Navbar
+          name="instagram.com"
+          logoSrc={LOGO}
+          links={NAV_LINKS}
+          githubUrl={GITHUB}
+        />
+        <main className="flex-1">{children}</main>
+        <Footer
+          name="instagram.com"
+          tagline="Instagram image downloader · MIT"
+          githubUrl={GITHUB}
+        />
+      </body>
+    </html>
+  );
+};
+
+export default RootLayout;

@@ -1,0 +1,10 @@
+/* TEAM */
+Site: instagram.com tools
+Author: Hieu Doan
+Twitter: @hieudoanm
+GitHub: https://github.com/hieudoanm
+
+/* SITE */
+Last update: 2026/12/01
+Language: English
+Doctype: HTML5

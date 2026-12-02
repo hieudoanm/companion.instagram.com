@@ -1,0 +1,18 @@
+# instagram.com
+
+> A browser extension that adds a "Download Instagram image" option to the
+> right-click context menu on instagram.com, saving the highest-resolution
+> version of any image to your downloads folder.
+
+## Pages
+
+- [Home](/): Project overview and feature highlights.
+- [Downloads](/downloads): Browser extension artifacts (zip/xpi/crx) for
+  Chromium and Firefox, attached to GitHub Releases.
+
+## Extension
+
+- Source: `packages/extensions/browsers` — Manifest V2 + V3.
+- Runs only on `instagram.com` / `www.instagram.com`.
+- Content script records the right-clicked image's best `srcset` candidate;
+  the background worker downloads it via `chrome.downloads`.

@@ -10,11 +10,13 @@ export const bestSrcsetUrl = (srcset: string | null | undefined): string => {
 
   let best = '';
   let bestWidth = -1;
+  let last = '';
 
   for (const candidate of srcset.split(',')) {
     const parts = candidate.trim().split(/\s+/);
     const url = parts[0];
     if (!url) continue;
+    last = url;
 
     const descriptor = parts[1] ?? '';
     const widthMatch = /^(\d+(?:\.\d+)?)w$/.exec(descriptor);
@@ -26,7 +28,9 @@ export const bestSrcsetUrl = (srcset: string | null | undefined): string => {
     }
   }
 
-  return best;
+  // No width descriptors (e.g. `1x, 2x`) — the last candidate is
+  // conventionally the largest.
+  return bestWidth >= 0 ? best : last;
 };
 
 /**
@@ -38,9 +42,7 @@ export const bestImageUrl = (img: {
   srcset?: string;
   currentSrc?: string;
 }): string => {
-  return (
-    bestSrcsetUrl(img.srcset) || img.currentSrc || img.src || ''
-  );
+  return bestSrcsetUrl(img.srcset) || img.currentSrc || img.src || '';
 };
 
 /** Extract a file extension from a URL path, or null when absent. */

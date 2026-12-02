@@ -17,7 +17,10 @@ const log = createLogger('Background:');
 
 const MENU_IMAGE_ID = 'instagram-downloader-image';
 const MENU_POST_ID = 'instagram-downloader-post';
-const INSTAGRAM_MATCHES = ['https://www.instagram.com/*', 'https://instagram.com/*'];
+const INSTAGRAM_MATCHES = [
+  'https://www.instagram.com/*',
+  'https://instagram.com/*',
+];
 
 const isEnabled = async (): Promise<boolean> => {
   const result = await chrome.storage.sync.get(ENABLED_KEY);
@@ -70,10 +73,12 @@ const handleContextMenuClick = async (
 
   const scope =
     info.menuItemId === MENU_IMAGE_ID ? ('image' as const) : ('post' as const);
-  let { images, slug } = await collectFromTab(tab.id, {
+  const collected = await collectFromTab(tab.id, {
     action: COLLECT_AT_POINT_ACTION,
     scope,
   });
+  const { slug } = collected;
+  let { images } = collected;
 
   // Fallback: the content script may not have recorded the click point
   // (e.g. menu opened before injection finished) — use the raw srcUrl.

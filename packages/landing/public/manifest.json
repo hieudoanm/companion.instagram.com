@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "instagram.com — Instagram image downloader",
+  "short_name": "IG Downloader",
+  "description": "A browser extension that downloads the highest-resolution version of Instagram images via the right-click menu.",
+  "lang": "en-US",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0f0a13",
+  "theme_color": "#e1306c",
+  "categories": ["utilities", "photo"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

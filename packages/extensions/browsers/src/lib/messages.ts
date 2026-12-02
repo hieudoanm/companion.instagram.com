@@ -4,7 +4,7 @@ export const DOWNLOAD_ACTION = 'IG_DOWNLOAD';
 export const ENABLED_KEY = 'enabled';
 
 export interface CollectRequest {
-  action: string;
+  action: typeof COLLECT_AT_POINT_ACTION | typeof COLLECT_PAGE_ACTION;
   x?: number;
   y?: number;
   scope?: 'image' | 'post';
@@ -21,7 +21,7 @@ export interface CollectResult {
 }
 
 export interface DownloadRequest {
-  action: string;
+  action: typeof DOWNLOAD_ACTION;
   images: ImageItem[];
   slug: string;
 }
