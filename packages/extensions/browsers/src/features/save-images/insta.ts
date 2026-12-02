@@ -1,6 +1,6 @@
 import { bestImageUrl, slugFromUrl } from './download';
-import type { CollectResult, ImageItem } from './messages';
-import { createLogger } from '../utils/log';
+import type { CollectResult, ImageItem } from '../../shared/messages';
+import { createLogger } from '../../shared/logger';
 
 const log = createLogger('Insta:');
 

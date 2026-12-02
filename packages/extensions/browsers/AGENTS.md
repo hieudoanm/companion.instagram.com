@@ -5,8 +5,11 @@ Instagram image downloader browser extension. TypeScript, Manifest V3
 
 ## Structure
 
-- `src/` — background worker, content script, popup; shared logic in `lib/`
-  (`download.ts` DOM-free, `insta.ts` content-only, `messages.ts` actions)
+- `src/background/index.ts`, `src/content/index.ts`, `src/popup/index.ts` —
+  the three extension entries
+- `src/features/save-images/` — `download.ts` (DOM-free), `insta.ts`
+  (content-only scraping) + tests
+- `src/shared/` — `messages.ts` action constants/types, `logger.ts`
 - `public/manifest/v2|v3/` — MV2 + MV3 manifests (kept in sync)
 - `dist/v2` + `dist/v3` — built bundles; `download/` — packaged artifacts
 
@@ -29,10 +32,10 @@ make zip|xpi|crx      # package artifacts into download/
 - Context-menu clicks carry no coordinates: `content.ts` records the last
   `contextmenu` event position and the background sends collect requests
   without `x`/`y` so the content script falls back to it.
-- `lib/download.ts` must stay DOM-free and side-effect-free — it is
+- `features/save-images/download.ts` must stay DOM-free and side-effect-free — it is
   imported by the background (no DOM) and unit-tested.
-- `lib/insta.ts` is content-script-only (touches `document`).
-- Message actions live in `lib/messages.ts` — background, content, and
+- `features/save-images/insta.ts` is content-script-only (touches `document`).
+- Message actions live in `shared/messages.ts` — background, content, and
   popup all import the constants; never string-literal actions.
 - `chrome.downloads` filenames are `Instagram/<slug>/NN.<ext>`;
   `conflictAction: 'uniquify'` — keep filenames stable for dedup UX.

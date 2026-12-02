@@ -3,15 +3,18 @@ import {
   COLLECT_PAGE_ACTION,
   DOWNLOAD_ACTION,
   ENABLED_KEY,
-} from './lib/messages';
+} from '../shared/messages';
 import type {
   CollectRequest,
   CollectResult,
   DownloadRequest,
   ImageItem,
-} from './lib/messages';
-import { buildFilename, mediaExtension } from './lib/download';
-import { createLogger } from './utils/log';
+} from '../shared/messages';
+import {
+  buildFilename,
+  mediaExtension,
+} from '../features/save-images/download';
+import { createLogger } from '../shared/logger';
 
 const log = createLogger('Background:');
 

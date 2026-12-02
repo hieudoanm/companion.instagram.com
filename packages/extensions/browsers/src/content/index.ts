@@ -2,15 +2,15 @@ import {
   COLLECT_AT_POINT_ACTION,
   COLLECT_PAGE_ACTION,
   ENABLED_KEY,
-} from './lib/messages';
-import type { CollectRequest, CollectResult } from './lib/messages';
+} from '../shared/messages';
+import type { CollectRequest, CollectResult } from '../shared/messages';
 import {
   collectImageAtPoint,
   collectPageImages,
   collectPostAtPoint,
   collectVideoAtPoint,
-} from './lib/insta';
-import { createLogger } from './utils/log';
+} from '../features/save-images/insta';
+import { createLogger } from '../shared/logger';
 
 const log = createLogger('Content:');
 

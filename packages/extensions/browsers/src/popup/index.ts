@@ -2,8 +2,8 @@ import {
   COLLECT_PAGE_ACTION,
   DOWNLOAD_ACTION,
   ENABLED_KEY,
-} from './lib/messages';
-import type { CollectResult, DownloadRequest } from './lib/messages';
+} from '../shared/messages';
+import type { CollectResult, DownloadRequest } from '../shared/messages';
 
 const INSTAGRAM_HOST = /(^|\.)instagram\.com$/;
 
