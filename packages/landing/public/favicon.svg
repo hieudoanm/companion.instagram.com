@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#feda75"/>
-      <stop offset="0.25" stop-color="#fa7e1e"/>
-      <stop offset="0.5" stop-color="#d62976"/>
-      <stop offset="0.75" stop-color="#962fbf"/>
-      <stop offset="1" stop-color="#4f5bd5"/>
+      <stop offset="0" stop-color="#E6E8ED"/>
+      <stop offset="0.25" stop-color="#E6E8ED"/>
+      <stop offset="0.5" stop-color="#E6E8ED"/>
+      <stop offset="0.75" stop-color="#E6E8ED"/>
+      <stop offset="1" stop-color="#E6E8ED"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#ig)"/>
-  <rect x="14" y="14" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="4"/>
-  <circle cx="32" cy="32" r="9" fill="none" stroke="#fff" stroke-width="4"/>
-  <circle cx="43" cy="21" r="3" fill="#fff"/>
+  <rect width="64" height="64" rx="16" fill="#F06B75"/>
+  <rect x="14" y="14" width="36" height="36" rx="10" fill="none" stroke="#E6E8ED" stroke-width="4"/>
+  <circle cx="32" cy="32" r="9" fill="none" stroke="#E6E8ED" stroke-width="4"/>
+  <circle cx="43" cy="21" r="3" fill="#E6E8ED"/>
 </svg>
