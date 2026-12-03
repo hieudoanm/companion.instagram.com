@@ -1,19 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <defs>
-    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#F77737"/>
-      <stop offset="0.35" stop-color="#E1306C"/>
-      <stop offset="0.65" stop-color="#833AB4"/>
-      <stop offset="1" stop-color="#405DE6"/>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E6E8ED" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#14161B"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0f0a13"/>
-  <g transform="translate(510 215) scale(2.8)">
-    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
-    <rect x="16" y="16" width="32" height="32" rx="9" fill="none" stroke="#E6E8ED" stroke-width="4"/>
-    <circle cx="32" cy="32" r="8" fill="none" stroke="#E6E8ED" stroke-width="4"/>
-    <circle cx="45" cy="19" r="3" fill="#E6E8ED"/>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="76" y="75" font-size="17" font-weight="700" letter-spacing="3">INSTAGRAM.COM</text>
+    <text x="1204" y="75" text-anchor="end" font-size="12" letter-spacing="2" fill="#7D8492">HIEUDOANM.GITHUB.IO</text>
   </g>
-  <text x="600" y="430" text-anchor="middle" font-family="Inter, sans-serif" font-size="64" font-weight="700" fill="#f5eef5">instagram.com</text>
-  <text x="600" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="30" fill="#a89bb0">Instagram Downloader — right-click, save, done.</text>
+  <path d="M76 100H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+
+  <!-- Logo -->
+  <g transform="translate(75 105) scale(0.95)">
+<g transform="translate(75 75) scale(4.2)" fill="none" stroke="#E6E8ED" stroke-width="4"><rect x="4" y="4" width="56" height="56" rx="16"/><rect x="16" y="16" width="32" height="32" rx="9"/><circle cx="32" cy="32" r="8"/><circle cx="45" cy="19" r="3" fill="#E6E8ED" stroke="none"/></g>
+  </g>
+
+  <!-- Main -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#E6E8ED">
+    <text x="490" y="190" font-size="16" letter-spacing="3" fill="#7D8492">MEDIA DOWNLOADER</text>
+    <text x="484" y="280" font-size="76" font-weight="700" letter-spacing="-4">instagram.com</text>
+    <text x="490" y="350" font-size="23" fill="#B0B5C0">Save post images, carousels</text>
+    <text x="490" y="386" font-size="23" fill="#B0B5C0">and videos in full</text>
+    <text x="490" y="422" font-size="23" fill="#B0B5C0">resolution via right-click.</text>
+  </g>
+
+  <!-- Footer -->
+  <path d="M76 570H1204" stroke="#E6E8ED" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#7D8492" letter-spacing="1.5">
+    <text x="76" y="598">BROWSER EXTENSION · MIT</text>
+    <text x="1204" y="598" text-anchor="end">HIEUDOANM.GITHUB.IO/INSTAGRAM.COM/</text>
+  </g>
 </svg>
