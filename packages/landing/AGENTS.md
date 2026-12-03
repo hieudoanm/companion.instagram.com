@@ -47,9 +47,9 @@ pnpm run typecheck
 - `basePath`/`assetPrefix` are `/instagram.com` in production builds;
   `next/link` and metadata get it automatically, raw `<img src>` paths must
   include it (see the `LOGO` constant in `layout.tsx`).
-- Theme is light/dark via `data-theme="instagram"`/`"instagram-dark"` on
-  `<html>`; the init script in `layout.tsx` must stay in sync with
-  `ThemeToggle`'s storage key (`instagram-theme`) and theme names.
+- Themes are `data-theme="instagram-light"`/`"instagram-dark"` on `<html>`; the
+  init script in `layout.tsx` must stay in sync with `ThemeToggle`'s storage key
+  (`instagram-theme`) and theme names.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Raster assets (`logo.png`, `og.png`, `favicon.ico`) are rendered from the SVG
   sources with `rsvg-convert` — regenerate them when the SVGs change.
@@ -57,8 +57,8 @@ pnpm run typecheck
 
 ## Validation
 
-`pnpm run lint` + `pnpm run typecheck` + `pnpm run build`
-(static export must produce `out/`).
+`pnpm run lint` + `pnpm run typecheck` + `pnpm run build` (static export must
+produce `out/`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
