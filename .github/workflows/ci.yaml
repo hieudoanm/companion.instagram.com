@@ -19,7 +19,8 @@ concurrency:
 jobs:
   browser-extension:
     name: Browser Extension
-    runs-on: ubuntu-latest
+    # macOS is required for the Safari .appex packaging step (xcodebuild).
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -59,6 +60,12 @@ jobs:
         working-directory: packages/extensions/browsers
         run: pnpm run build
 
+      # Requires macOS + Xcode — produces download/instagram-downloader-safari.zip
+      # (Instagram Downloader.app with the .appex in PlugIns, ad-hoc signed).
+      - name: Package Safari extension
+        working-directory: packages/extensions/browsers
+        run: make safari
+
       # Rename to instagram-downloader-v{2,3}.<ext> — the names the landing
       # downloads page and scripts/install.sh expect on the release.
       - name: Stage release artifacts
@@ -70,6 +77,8 @@ jobs:
               [ -f "$src" ] && cp "$src" "release/instagram-downloader-$v.$ext"
             done
           done
+          src="packages/extensions/browsers/download/instagram-downloader-safari.zip"
+          [ -f "$src" ] && cp "$src" "release/instagram-downloader-safari.zip"
           ls -la release/
 
       - name: Upload extension artifacts
