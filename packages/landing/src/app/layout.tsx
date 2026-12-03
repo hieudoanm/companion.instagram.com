@@ -6,7 +6,7 @@ import Navbar from '@/components/molecules/Navbar';
 import { siteName, siteTagline, siteUrl } from '@/lib/site';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('instagram-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'instagram-dark':'instagram';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('instagram-theme');if(!t){t='instagram-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -106,7 +106,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
   return (
     <html
       lang="en"
-      data-theme="instagram"
+      data-theme="instagram-dark"
       suppressHydrationWarning
       className={`h-full scroll-smooth antialiased motion-reduce:scroll-auto ${inter.className}`}>
       <body className="flex min-h-full flex-col">

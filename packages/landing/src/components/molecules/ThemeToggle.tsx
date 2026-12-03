@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'instagram-theme';
-export const LIGHT_THEME = 'instagram';
+export const LIGHT_THEME = 'instagram-light';
 export const DARK_THEME = 'instagram-dark';
 
 const toggleTheme = () => {
