@@ -1,6 +1,6 @@
 # instagram.com
 
-[![CI](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml)
+[![CI](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Instagram image downloader — a browser extension that saves images from
 instagram.com posts via the right-click context menu, plus a static Next.js
