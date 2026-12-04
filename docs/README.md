@@ -9,21 +9,21 @@ Delivery roadmap
 
 ## Normative documents
 
-| #   | Document                                                 | Governs                                                      |
-| --- | -------------------------------------------------------- | ------------------------------------------------------------ |
-| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                     |
-| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                       |
-| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                       |
-| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                          |
-| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, collection pipeline, site structure      |
-| 05  | [`05-data-model.md`](05-data-model.md)                   | Media item model, filenames, storage keys                    |
-| 06  | [`06-api-specification.md`](06-api-specification.md)     | Extension message contract, chrome.downloads, site routes    |
-| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Popup, landing site UX, branding                             |
-| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                   |
-| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                   |
-| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                         |
-| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging                        |
-| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback                   |
+| #   | Document                                                 | Governs                                                   |
+| --- | -------------------------------------------------------- | --------------------------------------------------------- |
+| 00  | [`00-overview.md`](00-overview.md)                       | Product vision and scope                                  |
+| 01  | [`01-requirements.md`](01-requirements.md)               | Functional/non-functional requirements                    |
+| 02  | [`02-features.md`](02-features.md)                       | User-visible behaviour                                    |
+| 03  | [`03-user-stories.md`](03-user-stories.md)               | User goals and acceptance scenarios                       |
+| 04  | [`04-architecture.md`](04-architecture.md)               | Package boundaries, collection pipeline, site structure   |
+| 05  | [`05-data-model.md`](05-data-model.md)                   | Media item model, filenames, storage keys                 |
+| 06  | [`06-api-specification.md`](06-api-specification.md)     | Extension message contract, chrome.downloads, site routes |
+| 07  | [`07-ui-ux-design.md`](07-ui-ux-design.md)               | Popup, landing site UX, branding                          |
+| 08  | [`08-tech-stack.md`](08-tech-stack.md)                   | Allowed technologies and dependency policy                |
+| 09  | [`09-testing-strategy.md`](09-testing-strategy.md)       | Test layers, fixtures, acceptance criteria                |
+| 10  | [`10-implementation-plan.md`](10-implementation-plan.md) | Phased delivery plan                                      |
+| 11  | [`11-deployment.md`](11-deployment.md)                   | CI, releases, GitHub Pages, packaging                     |
+| 12  | [`12-operations.md`](12-operations.md)                   | Operations: monitoring, security, rollback                |
 
 ---
 
@@ -35,10 +35,10 @@ plus a static landing site with downloads and install instructions.
 
 ## 2. Target users
 
-| Persona        | Primary need                        | Desired outcome                  |
-| -------------- | ----------------------------------- | -------------------------------- |
-| Instagram user | Save post media in full quality     | Right-click → file in Downloads  |
-| Visitor        | Install the extension               | `/downloads` + install scripts   |
+| Persona        | Primary need                    | Desired outcome                 |
+| -------------- | ------------------------------- | ------------------------------- |
+| Instagram user | Save post media in full quality | Right-click → file in Downloads |
+| Visitor        | Install the extension           | `/downloads` + install scripts  |
 
 ## 3. Scope and priorities
 
@@ -65,16 +65,16 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                   | Purpose                                  |
-| ------------------------- | ---------------------------------------- |
+| Surface                        | Purpose                                       |
+| ------------------------------ | --------------------------------------------- |
 | `packages/extensions/browsers` | MV2+MV3 extension: background, content, popup |
-| `packages/landing`        | Next.js static site → GitHub Pages       |
-| `assets/`                 | Canonical branding SVG/PNG + sync scripts|
-| `scripts/`                | install.sh / install-local.sh            |
+| `packages/landing`             | Next.js static site → GitHub Pages            |
+| `assets/`                      | Canonical branding SVG/PNG + sync scripts     |
+| `scripts/`                     | install.sh / install-local.sh                 |
 
 ## 7. Technical architecture
 
-See [`04-architecture.md`](04-architecture.md) and [`architecture.md`](architecture.md).
+See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
