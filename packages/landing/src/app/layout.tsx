@@ -17,7 +17,10 @@ const LOGO =
   process.env.NODE_ENV === 'production'
     ? '/companion.instagram.com/logo.svg'
     : '/logo.svg';
-const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
+const NAV_LINKS = [
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Downloads', href: '/downloads/' },
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? siteUrl),
