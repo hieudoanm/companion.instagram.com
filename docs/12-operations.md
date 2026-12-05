@@ -57,4 +57,4 @@ Makefile, install scripts, and `packages/landing/src/lib/downloads.ts`.
   `insta.ts` against current instagram.com DOM.
 - Video misses: confirm the `<video>` exposes an http(s) source
   (currentSrc/src/`<source>`); blob-only videos can't be downloaded.
-- Landing: `pnpm --filter @instagram/landing dev` → `/instagram.com/`.
+- Landing: `pnpm --filter @instagram/landing dev` → `/companion.instagram.com/`.

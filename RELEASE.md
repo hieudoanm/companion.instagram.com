@@ -8,15 +8,15 @@ telemetry.
 
 ### Downloads
 
-| Browser | Assets |
-| --- | --- |
-| Chromium (MV3) | [instagram-downloader-v3.crx](https://github.com/hieudoanm/instagram.com/releases/latest/download/instagram-downloader-v3.crx) · [instagram-downloader-v3.zip](https://github.com/hieudoanm/instagram.com/releases/latest/download/instagram-downloader-v3.zip) · [instagram-downloader-v3.xpi](https://github.com/hieudoanm/instagram.com/releases/latest/download/instagram-downloader-v3.xpi) |
-| Firefox / legacy (MV2) | [instagram-downloader-v2.zip](https://github.com/hieudoanm/instagram.com/releases/latest/download/instagram-downloader-v2.zip) |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [instagram-downloader-v3.crx](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.crx) · [instagram-downloader-v3.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.zip) · [instagram-downloader-v3.xpi](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.xpi) |
+| Firefox / legacy (MV2) | [instagram-downloader-v2.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v2.zip)                                                                                                                                                                                                                                                                                       |
 
 Or install from the command line:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/instagram.com/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.instagram.com/master/scripts/install.sh | bash
 # flags: --chrome (default) | --firefox | --legacy | --all
 ```
 
@@ -24,11 +24,11 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/instagram.com/master/scri
 
 - **Chrome/Edge/Brave** — drag `instagram-downloader-v3.crx` onto
   `chrome://extensions`, or unzip `instagram-downloader-v3.zip` and
-  *Load unpacked*.
-- **Firefox** — open `about:debugging` → *This Firefox* → *Load Temporary
-  Add-on* → pick `instagram-downloader-v3.xpi` (or `-v2.zip` for legacy).
+  _Load unpacked_.
+- **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
+  Add-on_ → pick `instagram-downloader-v3.xpi` (or `-v2.zip` for legacy).
 
 ### Links
 
-- [Landing site & docs](https://hieudoanm.github.io/instagram.com/)
-- [Source](https://github.com/hieudoanm/instagram.com/tree/master/packages/extensions/browsers)
+- [Landing site & docs](https://hieudoanm.github.io/companion.instagram.com/)
+- [Source](https://github.com/hieudoanm/companion.instagram.com/tree/master/packages/extensions/browsers)

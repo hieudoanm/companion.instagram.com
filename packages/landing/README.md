@@ -1,11 +1,11 @@
 # @instagram/landing
 
 Static landing site for
-[instagram.com](https://hieudoanm.github.io/instagram.com/) — promotes the
-Instagram Downloader browser extension and hosts the downloads page.
+[instagram.com](https://hieudoanm.github.io/companion.instagram.com/) — promotes
+the Instagram Downloader browser extension and hosts the downloads page.
 
 Next.js 16 App Router, static export (`output: "export"`), Tailwind CSS v4 +
-DaisyUI 5, deployed to GitHub Pages under `/instagram.com/`.
+DaisyUI 5, deployed to GitHub Pages under `/companion.instagram.com/`.
 
 ## Commands
 

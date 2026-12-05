@@ -69,7 +69,7 @@ const DownloadsPage: FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link link-primary">
-                  github.com/hieudoanm/instagram.com/releases ↗
+                  github.com/hieudoanm/companion.instagram.com/releases ↗
                 </a>
               </p>
             </div>

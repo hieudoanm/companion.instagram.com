@@ -8,11 +8,13 @@ import { repositoryUrl, siteName, siteTagline, siteUrl } from '../site';
 
 describe('site constants', () => {
   it('exposes the repository URL', () => {
-    expect(repositoryUrl).toBe('https://github.com/hieudoanm/instagram.com');
+    expect(repositoryUrl).toBe(
+      'https://github.com/hieudoanm/companion.instagram.com'
+    );
   });
 
   it('defaults the site URL to GitHub Pages', () => {
-    expect(siteUrl).toBe('https://hieudoanm.github.io/instagram.com');
+    expect(siteUrl).toBe('https://hieudoanm.github.io/companion.instagram.com');
   });
 
   it('exposes name and tagline', () => {
@@ -24,13 +26,13 @@ describe('site constants', () => {
 describe('downloads', () => {
   it('builds release download URLs', () => {
     expect(releaseDownloadUrl('instagram-downloader-v3.zip')).toBe(
-      'https://github.com/hieudoanm/instagram.com/releases/latest/download/instagram-downloader-v3.zip'
+      'https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.zip'
     );
   });
 
   it('exposes the release page URL', () => {
     expect(releasePageUrl).toBe(
-      'https://github.com/hieudoanm/instagram.com/releases/latest'
+      'https://github.com/hieudoanm/companion.instagram.com/releases/latest'
     );
   });
 

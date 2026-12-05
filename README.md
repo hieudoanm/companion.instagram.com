@@ -1,6 +1,6 @@
-# instagram.com
+# companion.instagram.com
 
-[![CI](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/instagram.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Instagram image downloader — a browser extension that saves images from
 instagram.com posts via the right-click context menu, plus a static Next.js
@@ -38,7 +38,7 @@ Extension specifics: see `packages/extensions/browsers/README.md` and
 ## Conventions
 
 - Static export only for the landing package (`output: "export"`).
-- `basePath`/`assetPrefix` are `/instagram.com` in production builds.
+- `basePath`/`assetPrefix` are `/companion.instagram.com` in production builds.
 - Canonical images live in `assets/`; `assets/svg-to-png.sh` renders PNGs and
   `assets/sync-assets.sh` publishes branding into `packages/landing/public/`.
 - Husky hooks: `pre-commit` runs lint-staged (Prettier), `commit-msg`

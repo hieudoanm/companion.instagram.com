@@ -69,7 +69,7 @@ const HomePage: FC = () => {
         primary={{ label: 'Get the extension', href: '/downloads/' }}
         secondary={{
           label: 'View on GitHub',
-          href: 'https://github.com/hieudoanm/instagram.com',
+          href: 'https://github.com/hieudoanm/companion.instagram.com',
           external: true,
         }}
         stats={[
@@ -90,7 +90,7 @@ const HomePage: FC = () => {
         primary={{ label: 'Downloads', href: '/downloads/' }}
         secondary={{
           label: 'GitHub repository',
-          href: 'https://github.com/hieudoanm/instagram.com',
+          href: 'https://github.com/hieudoanm/companion.instagram.com',
           external: true,
         }}
       />

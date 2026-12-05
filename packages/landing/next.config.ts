@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   // GitHub Pages project site lives under /instagram.com/
-  basePath: NODE_ENV === 'production' ? '/instagram.com' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/instagram.com' : '',
+  basePath: NODE_ENV === 'production' ? '/companion.instagram.com' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.instagram.com' : '',
   images: { unoptimized: true },
 };
 

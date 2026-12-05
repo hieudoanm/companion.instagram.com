@@ -1,5 +1,5 @@
 /* TEAM */
-Site: instagram.com tools
+Site: companion.instagram.com tools
 Author: Hieu Doan
 Twitter: @hieudoanm
 GitHub: https://github.com/hieudoanm

@@ -6,12 +6,12 @@
   "main": "dist/background.js",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/hieudoanm/instagram.com.git"
+    "url": "git+ssh://git@github.com/hieudoanm/companion.instagram.com.git"
   },
   "bugs": {
-    "url": "https://github.com/hieudoanm/instagram.com/issues"
+    "url": "https://github.com/hieudoanm/companion.instagram.com/issues"
   },
-  "homepage": "https://github.com/hieudoanm/instagram.com",
+  "homepage": "https://github.com/hieudoanm/companion.instagram.com",
   "author": {
     "name": "hieudoanm",
     "email": "hieu.doan.professional@gmail.com",

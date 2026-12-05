@@ -1,9 +1,9 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export landing page + Tailwind CSS v4 + DaisyUI
-5, deployed to GitHub Pages at `https://hieudoanm.github.io/instagram.com/`
-(project site — `basePath: "/instagram.com"`, `assetPrefix` likewise in
-production).
+5, deployed to GitHub Pages at
+`https://hieudoanm.github.io/companion.instagram.com/` (project site —
+`basePath: "/companion.instagram.com"`, `assetPrefix` likewise in production).
 
 ## Commands
 
@@ -36,7 +36,7 @@ pnpm run typecheck
   (`instagram-downloader-v2|v3.{zip,xpi,crx}`).
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`/`og.svg`,
   `robots.txt`, `llms.txt`, `humans.txt`, `manifest.json`, served under
-  `/instagram.com/` in production.
+  `/companion.instagram.com/` in production.
 - `src/app/sitemap.ts` — generates `/sitemap.xml` at build time; do not also
   keep a static `public/sitemap.xml` (they would collide).
 
@@ -44,7 +44,7 @@ pnpm run typecheck
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features or API routes.
-- `basePath`/`assetPrefix` are `/instagram.com` in production builds;
+- `basePath`/`assetPrefix` are `/companion.instagram.com` in production builds;
   `next/link` and metadata get it automatically, raw `<img src>` paths must
   include it (see the `LOGO` constant in `layout.tsx`).
 - Themes are `data-theme="instagram-light"`/`"instagram-dark"` on `<html>`; the

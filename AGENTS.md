@@ -1,4 +1,4 @@
-# AGENTS.md — instagram.com
+# AGENTS.md — companion.instagram.com
 
 Personal Instagram tools: a static Next.js landing page with a downloads
 section, plus **Instagram Downloader** — an open-source browser extension
@@ -7,7 +7,7 @@ that saves images from instagram.com posts via the right-click context menu.
 ## Structure
 
 ```text
-instagram.com/
+companion.instagram.com/
 ├── packages/
 │   ├── landing/                  # Next.js 16 static-export site → GitHub Pages
 │   │   ├── src/app/              # routes: /, /downloads
@@ -60,7 +60,7 @@ Install the extension:
 - **Static export only.** `output: "export"` stays in `next.config.ts`; no
   server features, API routes, or client data fetching. Everything prerenders
   into `out/`.
-- **`basePath`/`assetPrefix` are `/instagram.com`** in production; `next/link`
+- **`basePath`/`assetPrefix` are `/companion.instagram.com`** in production; `next/link`
   and metadata handle it, raw asset URLs must include it.
 - **Shared molecules are byte-identical** across `hieudoanm/*/packages/landing`
   repos — never fork `Navbar`, `Hero`, `Features`, `CTA`, `Footer`,

@@ -10,11 +10,12 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('instagram
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/instagram.com';
-const BASE = process.env.NODE_ENV === 'production' ? '/instagram.com' : '';
+const GITHUB = 'https://github.com/hieudoanm/companion.instagram.com';
+const BASE =
+  process.env.NODE_ENV === 'production' ? '/companion.instagram.com' : '';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/instagram.com/logo.svg'
+    ? '/companion.instagram.com/logo.svg'
     : '/logo.svg';
 const NAV_LINKS = [{ label: 'Downloads', href: '/downloads/' }];
 
@@ -116,14 +117,14 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <Navbar
-          name="instagram.com"
+          name="companion.instagram.com"
           logoSrc={LOGO}
           links={NAV_LINKS}
           githubUrl={GITHUB}
         />
         <main className="flex-1">{children}</main>
         <Footer
-          name="instagram.com"
+          name="companion.instagram.com"
           tagline="Instagram media downloader · MIT"
           githubUrl={GITHUB}
         />

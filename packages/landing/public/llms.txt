@@ -1,4 +1,4 @@
-# instagram.com
+# companion.instagram.com
 
 > A browser extension that adds "Download Instagram image" and "Download
 > Instagram video" options to the right-click context menu on instagram.com,

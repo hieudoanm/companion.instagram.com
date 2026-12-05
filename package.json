@@ -1,8 +1,8 @@
 {
-  "name": "@instagram.com/workspace",
+  "name": "@instagram/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "instagram.com — Instagram image downloader browser extension and landing site",
+  "description": "companion.instagram.com — Instagram image downloader browser extension and landing site",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

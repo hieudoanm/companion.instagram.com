@@ -1,6 +1,6 @@
 # Contributing to instagram.com
 
-Thanks for contributing to the instagram.com project — an Instagram image
+Thanks for contributing to the companion.instagram.com project — an Instagram image
 downloader browser extension and its landing site.
 
 ## Repository layout
@@ -15,8 +15,8 @@ downloader browser extension and its landing site.
 ## Setup
 
 ```bash
-git clone https://github.com/hieudoanm/instagram.com.git
-cd instagram.com
+git clone https://github.com/hieudoanm/companion.instagram.com.git
+cd companion.instagram.com
 pnpm install
 pnpm dev          # landing dev server via turbo
 ```
