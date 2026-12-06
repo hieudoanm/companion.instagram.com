@@ -1,4 +1,4 @@
-# companion.instagram.com
+# Instagram Companion
 
 [![CI](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

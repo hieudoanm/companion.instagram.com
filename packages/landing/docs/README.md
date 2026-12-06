@@ -3,11 +3,11 @@ title: Documentation
 order: 0
 ---
 
-# companion.instagram.com documentation
+# Instagram Companion documentation
 
-`companion.instagram.com` is **Instagram Downloader** — a browser extension that
-saves photos, videos, reels, and stories from instagram.com at full quality,
-straight to your downloads folder.
+Instagram Companion is **Instagram Downloader** — a browser extension that saves
+photos, videos, reels, and stories from instagram.com at full quality, straight
+to your downloads folder.
 
 ## Sections
 

@@ -1,6 +1,6 @@
 # Contributing to instagram.com
 
-Thanks for contributing to the companion.instagram.com project — an Instagram image
+Thanks for contributing to Instagram Companion — an Instagram image
 downloader browser extension and its landing site.
 
 ## Repository layout

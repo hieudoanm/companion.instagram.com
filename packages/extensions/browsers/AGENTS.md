@@ -9,6 +9,8 @@ Instagram image downloader browser extension. TypeScript, Manifest V3
   the three extension entries
 - `src/features/save-images/` — `download.ts` (DOM-free), `insta.ts`
   (content-only scraping) + tests
+- `src/features/blocker/` — `blocker.ts` (content-only feed filter: hides
+  reel and sponsored `article`s via MutationObserver) + tests
 - `src/shared/` — `messages.ts` action constants/types, `logger.ts`
 - `public/manifest/v2|v3/` — MV2 + MV3 manifests (kept in sync)
 - `dist/v2` + `dist/v3` — built bundles; `download/` — packaged artifacts
@@ -41,7 +43,9 @@ make zip|xpi|crx      # package artifacts into download/
   `conflictAction: 'uniquify'` — keep filenames stable for dedup UX.
 - Enabled toggle is `storage.sync['enabled']` (default on); check it in
   both the background (before queueing) and the content script (before
-  collecting).
+  collecting). Feed filters use `storage.sync['blockReels']` and
+  `storage.sync['blockSponsored']` (both default on) — read them in the
+  content script and re-run `applyFeedFilters` on change.
 - Keep `pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before
   committing; `pnpm build` runs prettier --write via prebuild.
 

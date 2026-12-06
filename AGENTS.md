@@ -1,8 +1,9 @@
-# AGENTS.md — companion.instagram.com
+# AGENTS.md — Instagram Companion
 
 Personal Instagram tools: a static Next.js landing page with a downloads
 section, plus **Instagram Downloader** — an open-source browser extension
-that saves images from instagram.com posts via the right-click context menu.
+that saves images and videos from instagram.com posts via the right-click
+context menu, and can hide reels and sponsored posts in feeds.
 
 ## Structure
 

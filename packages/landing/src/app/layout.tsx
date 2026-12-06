@@ -120,14 +120,14 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <Navbar
-          name="companion.instagram.com"
+          name="Instagram Companion"
           logoSrc={LOGO}
           links={NAV_LINKS}
           githubUrl={GITHUB}
         />
         <main className="flex-1">{children}</main>
         <Footer
-          name="companion.instagram.com"
+          name="Instagram Companion"
           tagline="Instagram media downloader · MIT"
           githubUrl={GITHUB}
         />

@@ -1,4 +1,6 @@
 import {
+  BLOCK_REELS_KEY,
+  BLOCK_SPONSORED_KEY,
   COLLECT_PAGE_ACTION,
   DOWNLOAD_ACTION,
   ENABLED_KEY,
@@ -9,6 +11,12 @@ const INSTAGRAM_HOST = /(^|\.)instagram\.com$/;
 
 const enabledToggle = document.getElementById(
   'enabledToggle'
+) as HTMLInputElement;
+const blockReelsToggle = document.getElementById(
+  'blockReelsToggle'
+) as HTMLInputElement;
+const blockSponsoredToggle = document.getElementById(
+  'blockSponsoredToggle'
 ) as HTMLInputElement;
 const downloadPageBtn = document.getElementById(
   'downloadPageBtn'
@@ -89,11 +97,27 @@ const downloadPageImages = async (): Promise<void> => {
 };
 
 const init = async (): Promise<void> => {
-  const stored = await chrome.storage.sync.get(ENABLED_KEY);
+  const stored = await chrome.storage.sync.get([
+    ENABLED_KEY,
+    BLOCK_REELS_KEY,
+    BLOCK_SPONSORED_KEY,
+  ]);
   enabledToggle.checked = stored[ENABLED_KEY] !== false;
+  blockReelsToggle.checked = stored[BLOCK_REELS_KEY] !== false;
+  blockSponsoredToggle.checked = stored[BLOCK_SPONSORED_KEY] !== false;
 
   enabledToggle.addEventListener('change', () => {
     void chrome.storage.sync.set({ [ENABLED_KEY]: enabledToggle.checked });
+  });
+  blockReelsToggle.addEventListener('change', () => {
+    void chrome.storage.sync.set({
+      [BLOCK_REELS_KEY]: blockReelsToggle.checked,
+    });
+  });
+  blockSponsoredToggle.addEventListener('change', () => {
+    void chrome.storage.sync.set({
+      [BLOCK_SPONSORED_KEY]: blockSponsoredToggle.checked,
+    });
   });
 
   downloadPageBtn.addEventListener('click', () => {

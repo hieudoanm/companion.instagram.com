@@ -18,7 +18,7 @@ describe('site constants', () => {
   });
 
   it('exposes name and tagline', () => {
-    expect(siteName).toBe('companion.instagram.com');
+    expect(siteName).toBe('Instagram Companion');
     expect(siteTagline).toContain('Instagram');
   });
 });

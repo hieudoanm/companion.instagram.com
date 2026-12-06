@@ -1,4 +1,4 @@
-# companion.instagram.com — Product Specification
+# Instagram Companion — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap

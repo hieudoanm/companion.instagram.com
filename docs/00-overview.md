@@ -1,6 +1,6 @@
 # 00 — Overview
 
-Product vision and scope for `companion.instagram.com`.
+Product vision and scope for Instagram Companion.
 
 - **What it is:** an Instagram media downloader — a WebExtension that
   collects images _and_ videos from instagram.com posts and saves them
