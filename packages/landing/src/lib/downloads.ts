@@ -47,4 +47,14 @@ export const browserExtensionDownloads: DownloadItem[] = [
       },
     ],
   },
+  {
+    platform: 'Safari',
+    description: 'Safari on macOS — WebExtension build.',
+    links: [
+      {
+        label: 'Safari (.zip)',
+        href: releaseDownloadUrl('instagram-downloader-safari.zip'),
+      },
+    ],
+  },
 ];

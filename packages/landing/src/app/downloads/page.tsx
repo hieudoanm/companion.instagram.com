@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { FC } from 'react';
 import type { IconType } from 'react-icons';
-import { PiBrowser, PiFire, PiTerminal } from 'react-icons/pi';
+import { PiBrowser, PiGoogleChromeLogo, PiTerminal } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
 import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
@@ -23,8 +24,9 @@ const GITHUB = repositoryUrl;
 const RELEASE_PAGE = releasePageUrl;
 
 const ICONS: Record<string, IconType> = {
-  Chromium: PiBrowser,
-  Firefox: PiFire,
+  Chromium: PiGoogleChromeLogo,
+  Firefox: FaFirefox,
+  Safari: FaSafari,
 };
 
 const toCell = (item: DownloadItem): DownloadCell => ({
@@ -42,12 +44,13 @@ const DownloadsPage: FC = () => {
       main={false}
       title="Downloads"
       tagline="Browser extension builds are attached to the latest GitHub release."
+      releaseUrl={RELEASE_PAGE}
       sections={[
         {
           icon: PiBrowser,
-          title: 'Browser extension',
+          title: 'Browsers Extensions',
           cells: browserCells,
-          cols: 'sm:grid-cols-2',
+          dropdown: true,
           note: (
             <div className="bg-base-200 mt-6 rounded-2xl p-6">
               <h3 className="text-base-content m-0 mb-2 flex items-center gap-2 text-lg">
