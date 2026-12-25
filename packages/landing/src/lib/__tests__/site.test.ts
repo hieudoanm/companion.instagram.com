@@ -36,10 +36,11 @@ describe('downloads', () => {
     );
   });
 
-  it('lists Chromium and Firefox extension downloads', () => {
+  it('lists browser extension downloads', () => {
     expect(browserExtensionDownloads.map((d) => d.platform)).toEqual([
       'Chromium',
       'Firefox',
+      'Safari',
     ]);
     for (const item of browserExtensionDownloads) {
       for (const link of item.links) {
