@@ -6,6 +6,14 @@ Instagram image downloader — a browser extension that saves images from
 instagram.com posts via the right-click context menu, plus a static Next.js
 landing page with a downloads section.
 
+## Screenshots
+
+![Landing](packages/landing/screenshots/00-home.png)
+
+|                                                             |     |
+| ----------------------------------------------------------- | --- |
+| ![Downloads](packages/landing/screenshots/01-downloads.png) |     |
+
 ## Repository layout
 
 ```text
