@@ -34,7 +34,9 @@ source.
   (`chrome.contextMenus`, `documentUrlPatterns` scoped to Instagram),
   forwards collect requests to the tab's content script, and queues each
   URL via `chrome.downloads` with `conflictAction: 'uniquify'`.
-- Feed filtering is viewport-aware: matching posts near the visible area are
+- Reel blocking is page- and feed-aware: `/reel/` and `/reels/` pages redirect
+  to the home feed while enabled, and reel posts in feeds are hidden. Feed
+  filtering is viewport-aware: matching posts near the visible area are
   hidden, while distant posts remain in the layout so Instagram's infinite
   scroll does not continuously fetch replacements while the page is at rest.
 - `lib/insta.ts` does the DOM work: `elementFromPoint` → closest

@@ -11,7 +11,11 @@ import type {
   CollectResult,
   DownloadRequest,
 } from '@/shared/messages';
-import { applyFeedFilters, startFeedBlocker } from '@/features/blocker/blocker';
+import {
+  applyFeedFilters,
+  enforceReelPageBlock,
+  startFeedBlocker,
+} from '@/features/blocker/blocker';
 import type { FeedFilterFlags } from '@/features/blocker/blocker';
 import { mountFloatingWidget } from '@/features/floating-widget/widget';
 import type {
@@ -39,6 +43,11 @@ const syncWidgetSettings = (): void => {
     blockReels: feedFilters.reels,
     blockSponsored: feedFilters.sponsored,
   });
+};
+
+const applyFeedControls = (): void => {
+  if (enforceReelPageBlock(feedFilters)) return;
+  applyFeedFilters(document, feedFilters);
 };
 
 const sendDownloadRequest = (
@@ -93,7 +102,7 @@ const updateWidgetSetting = (
   if (key === 'enabled') enabled = value;
   if (key === 'blockReels') feedFilters.reels = value;
   if (key === 'blockSponsored') feedFilters.sponsored = value;
-  applyFeedFilters(document, feedFilters);
+  applyFeedControls();
   void chrome.storage.sync.set({ [key]: value });
 };
 
@@ -122,7 +131,6 @@ void chrome.storage.sync.get(
     }
     initializeControls();
     if (chrome.runtime.lastError) return;
-    applyFeedFilters(document, feedFilters);
     syncWidgetSettings();
   }
 );
@@ -138,7 +146,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (BLOCK_SPONSORED_KEY in changes) {
     feedFilters.sponsored = changes[BLOCK_SPONSORED_KEY]?.newValue !== false;
   }
-  applyFeedFilters(document, feedFilters);
+  applyFeedControls();
   syncWidgetSettings();
 });
 

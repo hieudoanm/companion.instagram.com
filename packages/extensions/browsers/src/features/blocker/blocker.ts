@@ -8,12 +8,31 @@ export interface FeedFilterFlags {
 
 export const BLOCKED_ATTR = 'data-ig-companion-blocked';
 
-// Single-post and reel detail pages must stay viewable — blocking there
-// would blank the page the user explicitly opened.
+// Reel URLs are page-level surfaces; other detail pages only skip feed
+// filtering so explicitly opened posts remain viewable.
+const REELS_PATH = /(^|\/)(reel|reels)(\/|$)/;
 const SKIP_PATH = /(^|\/)(p|reel|reels|tv)(\/|$)/;
+
+export const isReelPage = (pathname: string): boolean =>
+  REELS_PATH.test(pathname);
 
 export const isFeedPage = (pathname: string): boolean =>
   !SKIP_PATH.test(pathname);
+
+type Navigate = (url: string) => void;
+
+const defaultNavigate: Navigate = (url) => {
+  window.location.replace(url);
+};
+
+export const enforceReelPageBlock = (
+  flags: FeedFilterFlags,
+  navigate: Navigate = defaultNavigate
+): boolean => {
+  if (!flags.reels || !isReelPage(window.location.pathname)) return false;
+  navigate('/');
+  return true;
+};
 
 const hasSponsoredLabel = (article: Element): boolean => {
   for (const el of article.querySelectorAll('span, div, a')) {
@@ -26,7 +45,7 @@ const hasSponsoredLabel = (article: Element): boolean => {
 
 const isReel = (article: Element): boolean =>
   article.querySelector('video') !== null ||
-  article.querySelector('a[href*="/reel/"]') !== null;
+  article.querySelector('a[href*="/reel/"], a[href*="/reels/"]') !== null;
 
 const isSponsored = (article: Element): boolean => hasSponsoredLabel(article);
 
@@ -97,11 +116,13 @@ export const applyFeedFilters = (
  * with a virtualized feed). Returns a stop function.
  */
 export const startFeedBlocker = (
-  getFlags: () => FeedFilterFlags
+  getFlags: () => FeedFilterFlags,
+  navigate: Navigate = defaultNavigate
 ): (() => void) => {
   let scheduled = false;
   const sweep = (): void => {
     scheduled = false;
+    if (enforceReelPageBlock(getFlags(), navigate)) return;
     applyFeedFilters(document, getFlags());
   };
   const schedule = (): void => {
@@ -110,7 +131,7 @@ export const startFeedBlocker = (
     requestAnimationFrame(sweep);
   };
 
-  applyFeedFilters(document, getFlags());
+  sweep();
   const observer = new MutationObserver(schedule);
   observer.observe(document.documentElement, {
     childList: true,
@@ -118,9 +139,11 @@ export const startFeedBlocker = (
   });
   window.addEventListener('scroll', schedule, { capture: true, passive: true });
   window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('popstate', schedule);
   return () => {
     observer.disconnect();
     window.removeEventListener('scroll', schedule, true);
     window.removeEventListener('resize', schedule);
+    window.removeEventListener('popstate', schedule);
   };
 };

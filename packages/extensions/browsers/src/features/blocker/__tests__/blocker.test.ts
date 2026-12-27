@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyFeedFilters,
   BLOCKED_ATTR,
+  enforceReelPageBlock,
   isFeedPage,
+  isReelPage,
   startFeedBlocker,
 } from '@/features/blocker/blocker';
 import type { FeedFilterFlags } from '@/features/blocker/blocker';
@@ -34,6 +36,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  window.history.replaceState({}, '', '/');
   vi.unstubAllGlobals();
 });
 
@@ -58,6 +61,58 @@ describe('isFeedPage', () => {
   });
 });
 
+describe('isReelPage', () => {
+  it('matches reel feed and detail pages', () => {
+    expect(isReelPage('/reel/abc123/')).toBe(true);
+    expect(isReelPage('/reels/')).toBe(true);
+    expect(isReelPage('/reels/DhYWBX1KBbQ/')).toBe(true);
+    expect(isReelPage('/alice/reel/abc123/')).toBe(true);
+  });
+
+  it('does not match unrelated paths or partial segments', () => {
+    expect(isReelPage('/')).toBe(false);
+    expect(isReelPage('/explore/')).toBe(false);
+    expect(isReelPage('/p/abc123/')).toBe(false);
+    expect(isReelPage('/tv/abc123/')).toBe(false);
+    expect(isReelPage('/reelish/')).toBe(false);
+  });
+});
+
+describe('enforceReelPageBlock', () => {
+  it('redirects reel pages to the home feed when reel blocking is enabled', () => {
+    window.history.replaceState({}, '', '/reels/DhYWBX1KBbQ/');
+    const navigate = vi.fn();
+
+    const blocked = enforceReelPageBlock(BOTH_ON, navigate);
+
+    expect(blocked).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('leaves reel pages accessible when reel blocking is disabled', () => {
+    window.history.replaceState({}, '', '/reel/abc123/');
+    const navigate = vi.fn();
+
+    const blocked = enforceReelPageBlock(
+      { reels: false, sponsored: true },
+      navigate
+    );
+
+    expect(blocked).toBe(false);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('does not redirect non-reel pages', () => {
+    window.history.replaceState({}, '', '/explore/');
+    const navigate = vi.fn();
+
+    const blocked = enforceReelPageBlock(BOTH_ON, navigate);
+
+    expect(blocked).toBe(false);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+});
+
 describe('applyFeedFilters', () => {
   it('hides reel and sponsored articles when enabled', () => {
     const reel = reelArticle();
@@ -74,6 +129,19 @@ describe('applyFeedFilters', () => {
     expect(sponsored.getAttribute(BLOCKED_ATTR)).toBe('sponsored');
     expect(normal.style.display).toBe('');
     expect(normal.hasAttribute(BLOCKED_ATTR)).toBe(false);
+  });
+
+  it('hides link-only reel articles using singular or plural reel URLs', () => {
+    const singular = document.createElement('article');
+    singular.innerHTML = '<a href="/reel/abc123/">Open reel</a>';
+    const plural = document.createElement('article');
+    plural.innerHTML = '<a href="/reels/DhYWBX1KBbQ/">Open reel</a>';
+    document.body.append(singular, plural);
+
+    applyFeedFilters(document, BOTH_ON);
+
+    expect(singular.style.display).toBe('none');
+    expect(plural.style.display).toBe('none');
   });
 
   it('respects per-filter flags', () => {
@@ -259,6 +327,31 @@ describe('startFeedBlocker', () => {
     expect(rafCallbacks).toHaveLength(1);
     rafCallbacks.shift()?.(0);
     expect(reel.style.display).toBe('none');
+
+    stop();
+  });
+
+  it('redirects after SPA navigation renders a reel page', async () => {
+    const rafCallbacks: FrameRequestCallback[] = [];
+    vi.stubGlobal(
+      'requestAnimationFrame',
+      vi.fn((callback: FrameRequestCallback) => {
+        rafCallbacks.push(callback);
+        return rafCallbacks.length;
+      })
+    );
+    const navigate = vi.fn();
+    const stop = startFeedBlocker(() => BOTH_ON, navigate);
+
+    expect(navigate).not.toHaveBeenCalled();
+
+    window.history.pushState({}, '', '/reels/DhYWBX1KBbQ/');
+    document.body.append(document.createElement('main'));
+    await nextTick();
+
+    expect(rafCallbacks).toHaveLength(1);
+    rafCallbacks.shift()?.(0);
+    expect(navigate).toHaveBeenCalledWith('/');
 
     stop();
   });

@@ -10,8 +10,9 @@ Instagram Companion browser extension. TypeScript, Manifest V3
   controls in-page
 - `src/features/save-images/` — `download.ts` (DOM-free), `insta.ts`
   (content-only scraping) + tests
-- `src/features/blocker/` — `blocker.ts` (content-only feed filter: hides
-  reel and sponsored `article`s via MutationObserver) + tests
+- `src/features/blocker/` — `blocker.ts` (content-only blocker: redirects
+  reel pages and hides reel/sponsored feed `article`s via MutationObserver) +
+  tests
 - `src/features/floating-widget/` — Shadow DOM quick-action/control widget
   (quick actions, download-all, enabled/feed-filter toggles) + tests
 - Tests live in a `__tests__/` directory beside the unit they cover
@@ -52,7 +53,8 @@ make zip|xpi|crx      # package artifacts into download/
   both the background (before queueing) and the content script (before
   collecting). Feed filters use `storage.sync['blockReels']` and
   `storage.sync['blockSponsored']` (both default on) — read them in the
-  content script and re-run `applyFeedFilters` on change. Filtering is
+  content script and re-run feed enforcement/filtering on change. Reel pages
+  redirect to the home feed while `blockReels` is enabled; feed filtering is
   viewport-aware so distant posts keep the feed layout intact and Instagram
   does not continuously fetch replacements while the page is at rest.
 - Keep `pnpm lint:check`, `pnpm typecheck`, and `pnpm test` clean before

@@ -3,7 +3,7 @@
 Personal Instagram tools: a static Next.js landing page with a downloads
 section, plus **Instagram Companion** — an open-source browser extension that
 saves images and videos from instagram.com posts via the right-click context
-menu, and can hide reels and sponsored posts in feeds.
+menu, and can block reel pages plus hide reel and sponsored posts in feeds.
 
 ## Structure
 

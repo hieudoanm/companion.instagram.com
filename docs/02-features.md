@@ -10,7 +10,7 @@
 | Page media      | widget button                | Every post/article on the page                                      |
 | Smart filenames | —                            | Post shortcode dirs, numbered files                                 |
 | Enabled toggle  | widget/settings              | `storage.sync['enabled']` gate                                      |
-| Block reels     | widget toggle                | Hides reel posts in feeds (`storage.sync['blockReels']`)            |
+| Block reels     | widget toggle                | Blocks reel pages and feed reels (`storage.sync['blockReels']`)     |
 | Hide sponsored  | widget toggle                | Hides "Sponsored"-labelled posts (`storage.sync['blockSponsored']`) |
 | Dual manifests  | —                            | MV2 (Firefox) + MV3 (Chromium)                                      |
 

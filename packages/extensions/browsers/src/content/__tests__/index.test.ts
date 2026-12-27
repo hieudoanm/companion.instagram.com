@@ -10,6 +10,7 @@ import {
 
 vi.mock('@/features/blocker/blocker', () => ({
   applyFeedFilters: vi.fn(),
+  enforceReelPageBlock: vi.fn(() => false),
   startFeedBlocker: vi.fn(),
 }));
 
@@ -103,6 +104,7 @@ const setupContent = async (
   } = {}
 ): Promise<{
   applyFeedFilters: ReturnType<typeof vi.fn>;
+  enforceReelPageBlock: ReturnType<typeof vi.fn>;
   messageListeners: RuntimeMessageListener[];
   mountFloatingWidget: ReturnType<typeof vi.fn>;
   startFeedBlocker: ReturnType<typeof vi.fn>;
@@ -131,11 +133,17 @@ const setupContent = async (
   (widget.mountFloatingWidget as ReturnType<typeof vi.fn>).mockReturnValue(
     widgetController
   );
-  await import('@/content/index');
   const blocker = await import('@/features/blocker/blocker');
+  (blocker.enforceReelPageBlock as ReturnType<typeof vi.fn>).mockReturnValue(
+    false
+  );
+  await import('@/content/index');
 
   return {
     applyFeedFilters: blocker.applyFeedFilters as ReturnType<typeof vi.fn>,
+    enforceReelPageBlock: blocker.enforceReelPageBlock as ReturnType<
+      typeof vi.fn
+    >,
     messageListeners: harness.messageListeners,
     mountFloatingWidget: widget.mountFloatingWidget as ReturnType<typeof vi.fn>,
     startFeedBlocker: blocker.startFeedBlocker as ReturnType<typeof vi.fn>,
@@ -170,15 +178,16 @@ describe('content entrypoint', () => {
       [ENABLED_KEY, BLOCK_REELS_KEY, BLOCK_SPONSORED_KEY],
       expect.any(Function)
     );
-    expect(harness.applyFeedFilters).toHaveBeenCalledWith(document, {
-      reels: true,
-      sponsored: true,
-    });
     expect(harness.startFeedBlocker).toHaveBeenCalledWith(expect.any(Function));
+    const getFlags = harness.startFeedBlocker.mock.calls[0][0] as () => {
+      reels: boolean;
+      sponsored: boolean;
+    };
+    expect(getFlags()).toEqual({ reels: true, sponsored: true });
     expect(harness.mountFloatingWidget).toHaveBeenCalledTimes(1);
   });
 
-  it('initializes the widget and first filter sweep from stored settings', async () => {
+  it('initializes the widget and feed blocker from stored settings', async () => {
     const harness = await setupContent({
       storageValues: {
         [BLOCK_REELS_KEY]: false,
@@ -190,17 +199,21 @@ describe('content entrypoint', () => {
       expect.any(Object),
       { enabled: true, blockReels: false, blockSponsored: false }
     );
-    expect(harness.applyFeedFilters).toHaveBeenCalledWith(document, {
-      reels: false,
-      sponsored: false,
-    });
+    const getFlags = harness.startFeedBlocker.mock.calls[0][0] as () => {
+      reels: boolean;
+      sponsored: boolean;
+    };
+    expect(getFlags()).toEqual({ reels: false, sponsored: false });
   });
 
-  it('does not apply initial filters when storage cannot be read', async () => {
+  it('uses default feed filter settings when storage cannot be read', async () => {
     const harness = await setupContent({ storageError: true });
 
-    expect(harness.applyFeedFilters).not.toHaveBeenCalled();
-    expect(harness.startFeedBlocker).toHaveBeenCalledTimes(1);
+    const getFlags = harness.startFeedBlocker.mock.calls[0][0] as () => {
+      reels: boolean;
+      sponsored: boolean;
+    };
+    expect(getFlags()).toEqual({ reels: true, sponsored: true });
   });
 
   it('updates enabled state and feed filters from sync storage changes', async () => {
@@ -348,6 +361,24 @@ describe('content entrypoint', () => {
 
     expect(missingPointResponse).toHaveBeenCalledWith({ images: [], slug: '' });
     expect(missingMediaResponse).toHaveBeenCalledWith({ images: [], slug: '' });
+  });
+
+  it('skips feed filtering when reel page enforcement blocks the page', async () => {
+    const harness = await setupContent();
+    harness.applyFeedFilters.mockClear();
+    harness.enforceReelPageBlock.mockClear();
+    harness.enforceReelPageBlock.mockReturnValue(true);
+    const actions = harness.mountFloatingWidget.mock.calls[0][0] as {
+      updateSetting: (key: string, value: boolean) => void;
+    };
+
+    actions.updateSetting('blockReels', true);
+
+    expect(harness.enforceReelPageBlock).toHaveBeenCalledWith({
+      reels: true,
+      sponsored: true,
+    });
+    expect(harness.applyFeedFilters).not.toHaveBeenCalled();
   });
 
   it('syncs widget settings into sync storage and feed filters', async () => {
