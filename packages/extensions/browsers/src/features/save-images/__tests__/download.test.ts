@@ -7,7 +7,7 @@ import {
   mediaExtension,
   sanitizeSlug,
   slugFromUrl,
-} from './download';
+} from '@/features/save-images/download';
 
 describe('bestSrcsetUrl', () => {
   it('returns empty string for empty input', () => {

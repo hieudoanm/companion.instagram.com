@@ -32,6 +32,6 @@ post** collects every image and video in it at once.
 
 ## Turn it off
 
-Click the extension icon in the toolbar and uncheck **Enabled** — the context
-menu entries disappear until you re-enable it. The setting syncs across devices
-via `storage.sync`.
+Hover the floating circle at the top-right of instagram.com and uncheck
+**Enabled** — context-menu and widget downloads are blocked until you re-enable
+it. The setting syncs across devices via `storage.sync`.

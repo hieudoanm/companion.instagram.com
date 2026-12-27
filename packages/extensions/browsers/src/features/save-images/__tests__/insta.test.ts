@@ -52,7 +52,7 @@ describe('collectImagesIn via collectPageImages', () => {
         <a href="/p/SHORTCODE2/"><img src="https://cdn.example.com/other.jpg"></a>
       </article>`;
 
-    const { collectPageImages } = await import('./insta');
+    const { collectPageImages } = await import('@/features/save-images/insta');
     const result = collectPageImages();
 
     expect(result.slug).toBe('SHORTCODE1');
@@ -75,7 +75,7 @@ describe('collectImagesIn via collectPageImages', () => {
     article.appendChild(empty);
     document.body.appendChild(article);
 
-    const { collectPageImages } = await import('./insta');
+    const { collectPageImages } = await import('@/features/save-images/insta');
     const result = collectPageImages();
 
     expect(result.images.map((i) => i.url)).toEqual([
@@ -89,7 +89,7 @@ describe('collectPostAtPoint', () => {
     document.body.innerHTML = '<article></article>';
     document.elementFromPoint = () => null;
 
-    const { collectPostAtPoint } = await import('./insta');
+    const { collectPostAtPoint } = await import('@/features/save-images/insta');
     expect(collectPostAtPoint(10, 10)).toBeNull();
   });
 
@@ -103,7 +103,7 @@ describe('collectPostAtPoint', () => {
     const article = document.querySelector('article')!;
     document.elementFromPoint = () => article;
 
-    const { collectPostAtPoint } = await import('./insta');
+    const { collectPostAtPoint } = await import('@/features/save-images/insta');
     const result = collectPostAtPoint(50, 50);
 
     expect(result?.slug).toBe('POST99');
@@ -138,7 +138,7 @@ describe('video collection', () => {
     article.appendChild(blob);
     document.body.appendChild(article);
 
-    const { collectPageImages } = await import('./insta');
+    const { collectPageImages } = await import('@/features/save-images/insta');
     const result = collectPageImages();
 
     expect(result.slug).toBe('REEL123');
@@ -158,7 +158,8 @@ describe('video collection', () => {
     stubRect(video);
     document.elementFromPoint = () => video;
 
-    const { collectVideoAtPoint } = await import('./insta');
+    const { collectVideoAtPoint } =
+      await import('@/features/save-images/insta');
     const result = collectVideoAtPoint(10, 10);
 
     expect(result?.slug).toBe('VID1');
@@ -178,7 +179,7 @@ describe('video collection', () => {
     const article = document.querySelector('article')!;
     document.elementFromPoint = () => article;
 
-    const { collectPostAtPoint } = await import('./insta');
+    const { collectPostAtPoint } = await import('@/features/save-images/insta');
     const result = collectPostAtPoint(5, 5);
 
     expect(result?.images.map((i) => i.kind)).toEqual([
@@ -187,5 +188,83 @@ describe('video collection', () => {
       'image',
     ]);
     expect(result?.images[1].url).toBe('https://cdn.example.com/mid.mp4');
+  });
+});
+
+describe('post container fallbacks', () => {
+  it('uses the post link parent when no article container exists', async () => {
+    document.body.innerHTML = `
+      <div>
+        <a href="/p/GRIDPOST/"><img src="https://cdn.example.com/grid.jpg"></a>
+      </div>
+      <article><img src="https://cdn.example.com/other.jpg"></article>`;
+    const image = document.querySelector('img')!;
+    document.elementFromPoint = () => image;
+
+    const { collectPostAtPoint } = await import('@/features/save-images/insta');
+    const result = collectPostAtPoint(5, 5);
+
+    expect(result?.slug).toBe('GRIDPOST');
+    expect(result?.images.map((item) => item.url)).toEqual([
+      'https://cdn.example.com/grid.jpg',
+    ]);
+  });
+
+  it('falls back to the document body outside post containers and links', async () => {
+    document.body.innerHTML =
+      '<img src="https://cdn.example.com/loose.jpg" alt="loose">';
+    const image = document.querySelector('img')!;
+    document.elementFromPoint = () => image;
+
+    const { collectPostAtPoint } = await import('@/features/save-images/insta');
+    const result = collectPostAtPoint(5, 5);
+
+    expect(result?.slug).toBe('');
+    expect(result?.images).toEqual([
+      { url: 'https://cdn.example.com/loose.jpg', alt: 'loose', kind: 'image' },
+    ]);
+  });
+});
+
+describe('collectImageAtPoint', () => {
+  it('collects only the image under the point', async () => {
+    document.body.innerHTML = `
+      <article>
+        <a href="/p/IMAGEPOST/"></a>
+        <img src="https://cdn.example.com/target.jpg" alt="target">
+        <img src="https://cdn.example.com/other.jpg" alt="other">
+      </article>`;
+    const image = document.querySelector('img')!;
+    document.elementFromPoint = () => image;
+
+    const { collectImageAtPoint } =
+      await import('@/features/save-images/insta');
+    const result = collectImageAtPoint(5, 5);
+
+    expect(result).toEqual({
+      images: [
+        {
+          url: 'https://cdn.example.com/target.jpg',
+          alt: 'target',
+          kind: 'image',
+        },
+      ],
+      slug: 'IMAGEPOST',
+    });
+  });
+
+  it('returns null for non-image elements and images without a usable URL', async () => {
+    document.body.innerHTML = '<div></div><img>';
+    const div = document.querySelector('div')!;
+    const image = document.querySelector('img')!;
+
+    const { collectImageAtPoint } =
+      await import('@/features/save-images/insta');
+
+    document.elementFromPoint = () => div;
+    expect(collectImageAtPoint(5, 5)).toBeNull();
+
+    document.elementFromPoint = () => image;
+    expect(collectImageAtPoint(5, 5)).toBeNull();
   });
 });

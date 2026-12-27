@@ -1,18 +1,17 @@
 # 12 — Operations
 
 - **Instagram DOM drift:** selectors (`article`, `a[href*="/p/"]`,
-  `img`/`video`) are the fragile surface — collection degrades to "no
-  media" rather than breaking the page; update `insta.ts` selectors when
-  IG restructures.
+  `img`/`video`) are the fragile surface — collection degrades to "no media"
+  rather than breaking the page; update `insta.ts` selectors when IG
+  restructures.
 - **Video URL availability:** `blob:`/`data:` sources can't be fetched —
-  `bestVideoUrl` skips them; if IG moves to blob-only playback, fallback
-  is the `srcUrl` menu path (still blob-bound — documented limitation).
-- **Artifact naming:** `instagram-downloader-v{2,3}` names are shared by
-  the Makefile, install scripts, and landing `lib/downloads.ts`.
-- **Branding:** edit `assets/branding/svg/*`, run `sync-assets.sh`;
-  rendered PNGs/ICOs are generated artifacts.
-- **Rollback:** Pages redeploys from `master`; extension users pin
-  releases.
+  `bestVideoUrl` skips them; if IG moves to blob-only playback, fallback is the
+  `srcUrl` menu path (still blob-bound — documented limitation).
+- **Artifact naming:** `instagram-companion-v{2,3}` names are shared by the
+  Makefile, install scripts, and landing `lib/downloads.ts`.
+- **Branding:** edit `assets/branding/svg/*`, run `sync-assets.sh`; rendered
+  PNGs/ICOs are generated artifacts.
+- **Rollback:** Pages redeploys from `master`; extension users pin releases.
 
 ---
 
@@ -23,7 +22,7 @@ pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build   # workspace
 cd packages/extensions/browsers
 make build      # webpack → dist/v2 + dist/v3, then make build (zip/xpi)
-make package    # + download/v{2,3}/instagram-downloader.{zip,xpi,crx}
+make package    # + download/v{2,3}/instagram-companion.{zip,xpi,crx}
 ```
 
 ## Assets
@@ -44,17 +43,17 @@ Edit `assets/branding/svg/*` — never hand-edit generated PNGs/ICOs.
 
 ## Releases
 
-Artifacts attach to GitHub Releases; `download/v{2,3}/
-instagram-downloader.{zip,xpi,crx}` names are the contract shared by the
-Makefile, install scripts, and `packages/landing/src/lib/downloads.ts`.
+Artifacts attach to GitHub Releases;
+`download/v{2,3}/ instagram-companion.{zip,xpi,crx}` names are the contract
+shared by the Makefile, install scripts, and
+`packages/landing/src/lib/downloads.ts`.
 
 ## Debugging
 
-- Collection issues: load `dist/v3` unpacked, right-click posts, watch
-  the content-script console (`[Insta:]`/`[Content:]`/`[Background:]`
-  log prefixes).
-- "No media collected": check the post container selectors in
-  `insta.ts` against current instagram.com DOM.
+- Collection issues: load `dist/v3` unpacked, right-click posts, watch the
+  content-script console (`[Insta:]`/`[Content:]`/`[Background:]` log prefixes).
+- "No media collected": check the post container selectors in `insta.ts` against
+  current instagram.com DOM.
 - Video misses: confirm the `<video>` exposes an http(s) source
   (currentSrc/src/`<source>`); blob-only videos can't be downloaded.
 - Landing: `pnpm --filter @instagram/landing dev` → `/companion.instagram.com/`.

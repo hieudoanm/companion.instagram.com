@@ -3,36 +3,127 @@ import {
   BLOCK_SPONSORED_KEY,
   COLLECT_AT_POINT_ACTION,
   COLLECT_PAGE_ACTION,
+  DOWNLOAD_ACTION,
   ENABLED_KEY,
-} from '../shared/messages';
-import type { CollectRequest, CollectResult } from '../shared/messages';
-import {
-  applyFeedFilters,
-  startFeedBlocker,
-} from '../features/blocker/blocker';
-import type { FeedFilterFlags } from '../features/blocker/blocker';
+} from '@/shared/messages';
+import type {
+  CollectRequest,
+  CollectResult,
+  DownloadRequest,
+} from '@/shared/messages';
+import { applyFeedFilters, startFeedBlocker } from '@/features/blocker/blocker';
+import type { FeedFilterFlags } from '@/features/blocker/blocker';
+import { mountFloatingWidget } from '@/features/floating-widget/widget';
+import type {
+  FloatingWidgetController,
+  FloatingWidgetSettings,
+} from '@/features/floating-widget/widget';
 import {
   collectImageAtPoint,
   collectPageImages,
   collectPostAtPoint,
   collectVideoAtPoint,
-} from '../features/save-images/insta';
-import { createLogger } from '../shared/logger';
+} from '@/features/save-images/insta';
+import { createLogger } from '@/shared/logger';
 
 const log = createLogger('Content:');
 
 let enabled = true;
 let lastRightClick: { x: number; y: number } | null = null;
 const feedFilters: FeedFilterFlags = { reels: true, sponsored: true };
+let widget: FloatingWidgetController | null = null;
+
+const syncWidgetSettings = (): void => {
+  widget?.updateSettings({
+    enabled,
+    blockReels: feedFilters.reels,
+    blockSponsored: feedFilters.sponsored,
+  });
+};
+
+const sendDownloadRequest = (
+  request: DownloadRequest
+): Promise<{ queued?: number } | null> =>
+  new Promise((resolve) => {
+    try {
+      chrome.runtime.sendMessage(request, (result) => {
+        if (chrome.runtime.lastError) {
+          resolve(null);
+          return;
+        }
+        resolve((result as { queued?: number } | undefined) ?? null);
+      });
+    } catch {
+      resolve(null);
+    }
+  });
+
+const downloadPageMedia = async (): Promise<void> => {
+  if (!enabled) {
+    widget?.setStatus('Downloader is disabled.', true);
+    return;
+  }
+
+  widget?.setStatus('Scanning page for media…');
+  const collected = collectPageImages();
+  if (collected.images.length === 0) {
+    widget?.setStatus('No media found on this page.', true);
+    return;
+  }
+
+  widget?.setStatus(`Queueing ${collected.images.length} item(s)…`);
+  const response = await sendDownloadRequest({
+    action: DOWNLOAD_ACTION,
+    images: collected.images,
+    slug: collected.slug,
+  });
+  const queued = response?.queued ?? 0;
+  widget?.setStatus(
+    queued > 0
+      ? `Queued ${queued} download(s) → Downloads/Instagram/`
+      : 'Nothing queued.',
+    queued === 0
+  );
+};
+
+const updateWidgetSetting = (
+  key: keyof FloatingWidgetSettings,
+  value: boolean
+): void => {
+  if (key === 'enabled') enabled = value;
+  if (key === 'blockReels') feedFilters.reels = value;
+  if (key === 'blockSponsored') feedFilters.sponsored = value;
+  applyFeedFilters(document, feedFilters);
+  void chrome.storage.sync.set({ [key]: value });
+};
+
+const initializeControls = (): void => {
+  widget = mountFloatingWidget(
+    {
+      downloadPage: () => downloadPageMedia(),
+      updateSetting: updateWidgetSetting,
+    },
+    {
+      enabled,
+      blockReels: feedFilters.reels,
+      blockSponsored: feedFilters.sponsored,
+    }
+  );
+  startFeedBlocker(() => feedFilters);
+};
 
 void chrome.storage.sync.get(
   [ENABLED_KEY, BLOCK_REELS_KEY, BLOCK_SPONSORED_KEY],
   (result) => {
+    if (!chrome.runtime.lastError) {
+      enabled = result[ENABLED_KEY] !== false;
+      feedFilters.reels = result[BLOCK_REELS_KEY] !== false;
+      feedFilters.sponsored = result[BLOCK_SPONSORED_KEY] !== false;
+    }
+    initializeControls();
     if (chrome.runtime.lastError) return;
-    enabled = result[ENABLED_KEY] !== false;
-    feedFilters.reels = result[BLOCK_REELS_KEY] !== false;
-    feedFilters.sponsored = result[BLOCK_SPONSORED_KEY] !== false;
     applyFeedFilters(document, feedFilters);
+    syncWidgetSettings();
   }
 );
 
@@ -48,9 +139,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
     feedFilters.sponsored = changes[BLOCK_SPONSORED_KEY]?.newValue !== false;
   }
   applyFeedFilters(document, feedFilters);
+  syncWidgetSettings();
 });
-
-startFeedBlocker(() => feedFilters);
 
 document.addEventListener(
   'contextmenu',

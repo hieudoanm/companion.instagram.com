@@ -1,9 +1,9 @@
 # AGENTS.md — Instagram Companion
 
 Personal Instagram tools: a static Next.js landing page with a downloads
-section, plus **Instagram Downloader** — an open-source browser extension
-that saves images and videos from instagram.com posts via the right-click
-context menu, and can hide reels and sponsored posts in feeds.
+section, plus **Instagram Companion** — an open-source browser extension that
+saves images and videos from instagram.com posts via the right-click context
+menu, and can hide reels and sponsored posts in feeds.
 
 ## Structure
 
@@ -15,7 +15,7 @@ companion.instagram.com/
 │   │   ├── src/components/
 │   │   │   └── molecules/        # shared Navbar/Hero/Features/CTA/Footer — byte-identical
 │   │   └── public/               # favicon, logo, og.png, robots/llms/humans.txt
-│   └── extensions/browsers/      # Instagram Downloader (webpack + TypeScript, MV2 + MV3)
+│   └── extensions/browsers/      # Instagram Companion (webpack + TypeScript, MV2 + MV3)
 ├── assets/                       # canonical branding/demo asset sources
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```
@@ -37,17 +37,17 @@ pnpm format         # prettier --write
 Extension specifics (`packages/extensions/browsers`):
 
 ```bash
-pnpm --filter @instagram/browser build     # webpack → dist/v2 + dist/v3, then make build
-pnpm --filter @instagram/browser typecheck # tsc --noEmit
-pnpm --filter @instagram/browser lint:check# eslint without --fix
-pnpm --filter @instagram/browser test      # vitest
+pnpm --filter instagram-companion build     # webpack → dist/v2 + dist/v3, then make build
+pnpm --filter instagram-companion typecheck # tsc --noEmit
+pnpm --filter instagram-companion lint:check# eslint without --fix
+pnpm --filter instagram-companion test      # vitest
 make -C packages/extensions/browsers lint  # web-ext lint both builds
 ```
 
-`pnpm --filter @instagram/browser build` also packages artifacts via
-`postbuild` → `make build` → `download/{v2,v3}/{instagram-downloader.zip,
-.xpi,.crx}`. Release asset names are `instagram-downloader-v{2,3}.{zip,xpi,crx}`
-— keep `packages/landing/src/lib/downloads.ts` in sync.
+`pnpm --filter instagram-companion build` explicitly runs `make build` after
+webpack, producing `download/{v2,v3}/{instagram-companion.zip,.xpi,.crx}`.
+Release asset names are `instagram-companion-v{2,3}.{zip,xpi,crx}` — keep
+`packages/landing/src/lib/downloads.ts` in sync.
 
 Install the extension:
 
@@ -61,26 +61,26 @@ Install the extension:
 - **Static export only.** `output: "export"` stays in `next.config.ts`; no
   server features, API routes, or client data fetching. Everything prerenders
   into `out/`.
-- **`basePath`/`assetPrefix` are `/companion.instagram.com`** in production; `next/link`
-  and metadata handle it, raw asset URLs must include it.
+- **`basePath`/`assetPrefix` are `/companion.instagram.com`** in production;
+  `next/link` and metadata handle it, raw asset URLs must include it.
 - **Shared molecules are byte-identical** across `hieudoanm/*/packages/landing`
   repos — never fork `Navbar`, `Hero`, `Features`, `CTA`, `Footer`,
   `SectionHead`, `Terminal`, `ThemeToggle`; pass content via props.
 - **Themes** are `instagram` / `instagram-dark` via DaisyUI; Inter via
   `next/font`.
-- **Manifests stay in sync.** `public/manifest/v2|v3` must keep the same
-  name, version, icons, and `browser_specific_settings.gecko.id`.
-- **Content scripts stay scoped** to `instagram.com` / `www.instagram.com`;
-  do not widen host permissions. The extension makes no network requests
-  outside `chrome.downloads`.
+- **Manifests stay in sync.** `public/manifest/v2|v3` must keep the same name,
+  version, icons, and `browser_specific_settings.gecko.id`.
+- **Content scripts stay scoped** to `instagram.com` / `www.instagram.com`; do
+  not widen host permissions. The extension makes no network requests outside
+  `chrome.downloads`.
 - **Honesty in copy.** Do not claim Instagram features the public API cannot
   provide; document gaps explicitly.
 
 ## Git hooks
 
 - Husky hooks: `pre-commit` runs lint-staged (Prettier on staged
-  JS/TS/JSON/Markdown/CSS/YAML), `commit-msg` enforces Conventional Commits
-  via commitlint — `type(scope): subject`, lower-case imperative.
+  JS/TS/JSON/Markdown/CSS/YAML), `commit-msg` enforces Conventional Commits via
+  commitlint — `type(scope): subject`, lower-case imperative.
 - Do not commit `out/`, `.next/`, `node_modules/`, `dist/`, `download/`, or
   coverage output.
 

@@ -1,17 +1,16 @@
-## Instagram tools — latest build
+## Instagram Companion — latest build
 
-A free, open-source browser extension that adds "Download Instagram image"
-and "Download Instagram video" options to the right-click context menu on
-instagram.com, saving the highest-quality version of any media — photos,
-reels and story media — straight to your downloads folder. No account, no
-telemetry.
+A free, open-source browser extension that adds "Download Instagram image" and
+"Download Instagram video" options to the right-click context menu on
+instagram.com, saving the highest-quality version of any media — photos, reels
+and story media — straight to your downloads folder. No account, no telemetry.
 
 ### Downloads
 
-| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chromium (MV3)         | [instagram-downloader-v3.crx](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.crx) · [instagram-downloader-v3.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.zip) · [instagram-downloader-v3.xpi](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.xpi) |
-| Firefox / legacy (MV2) | [instagram-downloader-v2.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v2.zip)                                                                                                                                                                                                                                                                                       |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [instagram-companion-v3.crx](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.crx) · [instagram-companion-v3.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.zip) · [instagram-companion-v3.xpi](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.xpi) |
+| Firefox / legacy (MV2) | [instagram-companion-v2.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v2.zip)                                                                                                                                                                                                                                                                                   |
 
 Or install from the command line:
 
@@ -22,11 +21,11 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.instagram.com/m
 
 ### Install
 
-- **Chrome/Edge/Brave** — drag `instagram-downloader-v3.crx` onto
-  `chrome://extensions`, or unzip `instagram-downloader-v3.zip` and
-  _Load unpacked_.
+- **Chrome/Edge/Brave** — drag `instagram-companion-v3.crx` onto
+  `chrome://extensions`, or unzip `instagram-companion-v3.zip` and _Load
+  unpacked_.
 - **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
-  Add-on_ → pick `instagram-downloader-v3.xpi` (or `-v2.zip` for legacy).
+  Add-on_ → pick `instagram-companion-v3.xpi` (or `-v2.zip` for legacy).
 
 ### Links
 

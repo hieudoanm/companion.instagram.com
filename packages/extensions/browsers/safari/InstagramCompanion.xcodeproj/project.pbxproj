@@ -7,27 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1AF50E805D65B3D66462D6E4 /* InstagramDownloaderExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 675739C4DE73F96D2C2C7B34 /* InstagramDownloaderExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FD9E2344DAC3E7E3D9E22242 /* InstagramCompanionExtension.appex in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 4F1CC04930E28A1F189521F3 /* InstagramCompanionExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		B10EAE39954889AE28BE05BF /* PBXContainerItemProxy */ = {
+		BBC51F324033BC5BAD0AE103 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 3D8EB0EA601FAF09D093FDC2 /* Project object */;
+			containerPortal = C1A42634407EE3602AE7F5E0 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 1BF99D05291C8D36B9AE5746;
-			remoteInfo = InstagramDownloaderExtension;
+			remoteGlobalIDString = 84F7829EFAAA41E83B4D8717;
+			remoteInfo = InstagramCompanionExtension;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		1DCC7DB641BD82D06CDDB74E /* Embed Dependencies */ = {
+		EFF854EB6B944EFF1EE3C05E /* Embed Dependencies */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				1AF50E805D65B3D66462D6E4 /* InstagramDownloaderExtension.appex in Embed Dependencies */,
+				FD9E2344DAC3E7E3D9E22242 /* InstagramCompanionExtension.appex in Embed Dependencies */,
 			);
 			name = "Embed Dependencies";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -35,31 +35,22 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		359D244EAC0B14308C77B67C /* InstagramDownloader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstagramDownloader.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		675739C4DE73F96D2C2C7B34 /* InstagramDownloaderExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InstagramDownloaderExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B175A77FB100895D1C96210 /* InstagramCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InstagramCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4F1CC04930E28A1F189521F3 /* InstagramCompanionExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = InstagramCompanionExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		023BD43FB6DA32CFC2F9B86B /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+		347E1E06C6F40109A96543EC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				.gitkeep,
 			);
-			target = 1BF99D05291C8D36B9AE5746 /* InstagramDownloaderExtension */;
+			target = 84F7829EFAAA41E83B4D8717 /* InstagramCompanionExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		0475827DBEC5D31E301FB45C /* App */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		982E6F8D62F9C86DAB1A92BB /* Handler */ = {
+		85DE3F416A8D19B5F8BF1CCE /* Handler */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			explicitFileTypes = {
 			};
@@ -68,10 +59,10 @@
 			path = Handler;
 			sourceTree = "<group>";
 		};
-		B6952FA6E6D3B997F4FE7F06 /* Resources */ = {
+		A144AC0A09B97A67E1E7E2F3 /* Resources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				023BD43FB6DA32CFC2F9B86B /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+				347E1E06C6F40109A96543EC /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
 			);
 			explicitFileTypes = {
 			};
@@ -82,80 +73,89 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
+		CBA1E794523D0F185D496545 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXGroup section */
-		BD86B22550F3EF64466DDA3E /* Products */ = {
+		3EEC0FA0EA3FB66C8FF20453 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				359D244EAC0B14308C77B67C /* InstagramDownloader.app */,
-				675739C4DE73F96D2C2C7B34 /* InstagramDownloaderExtension.appex */,
+				2B175A77FB100895D1C96210 /* InstagramCompanion.app */,
+				4F1CC04930E28A1F189521F3 /* InstagramCompanionExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		F2FA9B7D4BDEA41D2663DBC3 = {
+		E72B5EE778E1C7F685D18FFF = {
 			isa = PBXGroup;
 			children = (
-				0475827DBEC5D31E301FB45C /* App */,
-				982E6F8D62F9C86DAB1A92BB /* Handler */,
-				B6952FA6E6D3B997F4FE7F06 /* Resources */,
-				BD86B22550F3EF64466DDA3E /* Products */,
+				CBA1E794523D0F185D496545 /* App */,
+				85DE3F416A8D19B5F8BF1CCE /* Handler */,
+				A144AC0A09B97A67E1E7E2F3 /* Resources */,
+				3EEC0FA0EA3FB66C8FF20453 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1BF99D05291C8D36B9AE5746 /* InstagramDownloaderExtension */ = {
+		84F7829EFAAA41E83B4D8717 /* InstagramCompanionExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B289FE5790E21A15AC2ECDD3 /* Build configuration list for PBXNativeTarget "InstagramDownloaderExtension" */;
+			buildConfigurationList = DB37B5B2252843112C57AD8D /* Build configuration list for PBXNativeTarget "InstagramCompanionExtension" */;
 			buildPhases = (
-				A44974FF318956D24A3452D9 /* Sources */,
-				2D90155874496EF2E65C900C /* Resources */,
+				7AEBB55A38801034D5AFC6FC /* Sources */,
+				D59936BE13EF00011193E1D6 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				982E6F8D62F9C86DAB1A92BB /* Handler */,
-				B6952FA6E6D3B997F4FE7F06 /* Resources */,
+				85DE3F416A8D19B5F8BF1CCE /* Handler */,
+				A144AC0A09B97A67E1E7E2F3 /* Resources */,
 			);
-			name = InstagramDownloaderExtension;
+			name = InstagramCompanionExtension;
 			packageProductDependencies = (
 			);
-			productName = InstagramDownloaderExtension;
-			productReference = 675739C4DE73F96D2C2C7B34 /* InstagramDownloaderExtension.appex */;
+			productName = InstagramCompanionExtension;
+			productReference = 4F1CC04930E28A1F189521F3 /* InstagramCompanionExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		6A6F081B5C08891AECD5C833 /* InstagramDownloader */ = {
+		8E934050158145F018F6D538 /* InstagramCompanion */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 4C0809FBD9CE65C4F35781F1 /* Build configuration list for PBXNativeTarget "InstagramDownloader" */;
+			buildConfigurationList = 3E9B1F8CA3FEA77CF92FEA6D /* Build configuration list for PBXNativeTarget "InstagramCompanion" */;
 			buildPhases = (
-				B058F3409D0BF473CFC54208 /* Sources */,
-				4F025B08D0E79CEF9BE140D7 /* Resources */,
-				1DCC7DB641BD82D06CDDB74E /* Embed Dependencies */,
+				B7FF86C0095AB2017FB51F0B /* Sources */,
+				82A06279B98CE48AC40B8502 /* Resources */,
+				EFF854EB6B944EFF1EE3C05E /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				7F3EDE65CEF3C8BD57241878 /* PBXTargetDependency */,
+				A73FA6A1FED3785C2E3243CA /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				0475827DBEC5D31E301FB45C /* App */,
+				CBA1E794523D0F185D496545 /* App */,
 			);
-			name = InstagramDownloader;
+			name = InstagramCompanion;
 			packageProductDependencies = (
 			);
-			productName = InstagramDownloader;
-			productReference = 359D244EAC0B14308C77B67C /* InstagramDownloader.app */;
+			productName = InstagramCompanion;
+			productReference = 2B175A77FB100895D1C96210 /* InstagramCompanion.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		3D8EB0EA601FAF09D093FDC2 /* Project object */ = {
+		C1A42634407EE3602AE7F5E0 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
@@ -163,35 +163,35 @@
 				TargetAttributes = {
 				};
 			};
-			buildConfigurationList = CCF63644437EC728FF27AABD /* Build configuration list for PBXProject "InstagramDownloader" */;
+			buildConfigurationList = 48D2A8306AB80BE9E65629DE /* Build configuration list for PBXProject "InstagramCompanion" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = F2FA9B7D4BDEA41D2663DBC3;
+			mainGroup = E72B5EE778E1C7F685D18FFF;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = BD86B22550F3EF64466DDA3E /* Products */;
+			productRefGroup = 3EEC0FA0EA3FB66C8FF20453 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				6A6F081B5C08891AECD5C833 /* InstagramDownloader */,
-				1BF99D05291C8D36B9AE5746 /* InstagramDownloaderExtension */,
+				8E934050158145F018F6D538 /* InstagramCompanion */,
+				84F7829EFAAA41E83B4D8717 /* InstagramCompanionExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		2D90155874496EF2E65C900C /* Resources */ = {
+		82A06279B98CE48AC40B8502 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		4F025B08D0E79CEF9BE140D7 /* Resources */ = {
+		D59936BE13EF00011193E1D6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -201,14 +201,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A44974FF318956D24A3452D9 /* Sources */ = {
+		7AEBB55A38801034D5AFC6FC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B058F3409D0BF473CFC54208 /* Sources */ = {
+		B7FF86C0095AB2017FB51F0B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -218,15 +218,87 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		7F3EDE65CEF3C8BD57241878 /* PBXTargetDependency */ = {
+		A73FA6A1FED3785C2E3243CA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 1BF99D05291C8D36B9AE5746 /* InstagramDownloaderExtension */;
-			targetProxy = B10EAE39954889AE28BE05BF /* PBXContainerItemProxy */;
+			target = 84F7829EFAAA41E83B4D8717 /* InstagramCompanionExtension */;
+			targetProxy = BBC51F324033BC5BAD0AE103 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		23AFA8C558FF3E487176D79A /* Release */ = {
+		0C2CDC906F7AE4B114732939 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		706BE2F8CCA5B843B5AB81E2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-companion.extension";
+				PRODUCT_NAME = "Instagram Companion Extension";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		98C63A4BBCADE13CC820701D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -237,45 +309,13 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-downloader";
-				PRODUCT_NAME = "Instagram Downloader";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-companion";
+				PRODUCT_NAME = "Instagram Companion";
 				SDKROOT = macosx;
 			};
 			name = Release;
 		};
-		28D722DFCFA53A52DC5162C4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = Extension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-downloader.extension";
-				PRODUCT_NAME = "Instagram Downloader Extension";
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
-		44A101EB8A24A56FEE508FBC /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				INFOPLIST_FILE = Extension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-downloader.extension";
-				PRODUCT_NAME = "Instagram Downloader Extension";
-				SDKROOT = macosx;
-			};
-			name = Debug;
-		};
-		51715F39CB1902C2929858FF /* Debug */ = {
+		B6F75AD39D1EDBA81F2678F2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -338,7 +378,23 @@
 			};
 			name = Debug;
 		};
-		72CC9978124672A34C873C13 /* Debug */ = {
+		CB182C11ED517F34878E65CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-companion.extension";
+				PRODUCT_NAME = "Instagram Companion Extension";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F5D7E323BAB165831A44CD5D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -349,99 +405,43 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-downloader";
-				PRODUCT_NAME = "Instagram Downloader";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.instagram-companion";
+				PRODUCT_NAME = "Instagram Companion";
 				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
-		DEF2EF8F0B7F16927721985F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4C0809FBD9CE65C4F35781F1 /* Build configuration list for PBXNativeTarget "InstagramDownloader" */ = {
+		3E9B1F8CA3FEA77CF92FEA6D /* Build configuration list for PBXNativeTarget "InstagramCompanion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				72CC9978124672A34C873C13 /* Debug */,
-				23AFA8C558FF3E487176D79A /* Release */,
+				F5D7E323BAB165831A44CD5D /* Debug */,
+				98C63A4BBCADE13CC820701D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		B289FE5790E21A15AC2ECDD3 /* Build configuration list for PBXNativeTarget "InstagramDownloaderExtension" */ = {
+		48D2A8306AB80BE9E65629DE /* Build configuration list for PBXProject "InstagramCompanion" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				44A101EB8A24A56FEE508FBC /* Debug */,
-				28D722DFCFA53A52DC5162C4 /* Release */,
+				B6F75AD39D1EDBA81F2678F2 /* Debug */,
+				0C2CDC906F7AE4B114732939 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		CCF63644437EC728FF27AABD /* Build configuration list for PBXProject "InstagramDownloader" */ = {
+		DB37B5B2252843112C57AD8D /* Build configuration list for PBXNativeTarget "InstagramCompanionExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				51715F39CB1902C2929858FF /* Debug */,
-				DEF2EF8F0B7F16927721985F /* Release */,
+				CB182C11ED517F34878E65CE /* Debug */,
+				706BE2F8CCA5B843B5AB81E2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 3D8EB0EA601FAF09D093FDC2 /* Project object */;
+	rootObject = C1A42634407EE3602AE7F5E0 /* Project object */;
 }

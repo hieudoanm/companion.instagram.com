@@ -1,5 +1,5 @@
 {
-  "name": "Instagram Downloader",
+  "name": "Instagram Companion",
   "version": "0.0.1",
   "description": "Download images and videos from Instagram: right-click a post or use the context menu to save every image and video in the carousel.",
   "author": "Hieu Doan",
@@ -12,7 +12,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "instagram-downloader@hieudoanm.github.io"
+      "id": "instagram-companion@hieudoanm.github.io"
     }
   },
   "homepage_url": "https://hieudoanm.github.io",
@@ -26,22 +26,9 @@
     "service_worker": "background.js",
     "scripts": ["background.js"]
   },
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "Instagram Downloader",
-    "default_icon": {
-      "16": "icons/16x16.png",
-      "32": "icons/32x32.png",
-      "48": "icons/48x48.png",
-      "128": "icons/128x128.png"
-    }
-  },
   "content_scripts": [
     {
-      "matches": [
-        "https://www.instagram.com/*",
-        "https://instagram.com/*"
-      ],
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

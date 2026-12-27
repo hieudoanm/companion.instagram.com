@@ -25,8 +25,8 @@ describe('site constants', () => {
 
 describe('downloads', () => {
   it('builds release download URLs', () => {
-    expect(releaseDownloadUrl('instagram-downloader-v3.zip')).toBe(
-      'https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-downloader-v3.zip'
+    expect(releaseDownloadUrl('instagram-companion-v3.zip')).toBe(
+      'https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.zip'
     );
   });
 

@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -60,25 +62,25 @@ jobs:
         working-directory: packages/extensions/browsers
         run: pnpm run build
 
-      # Requires macOS + Xcode — produces download/instagram-downloader-safari.zip
-      # (Instagram Downloader.app with the .appex in PlugIns, ad-hoc signed).
+      # Requires macOS + Xcode — produces download/instagram-companion-safari.zip
+      # (Instagram Companion.app with the .appex in PlugIns, ad-hoc signed).
       - name: Package Safari extension
         working-directory: packages/extensions/browsers
         run: make safari
 
-      # Rename to instagram-downloader-v{2,3}.<ext> — the names the landing
+      # Rename to instagram-companion-v{2,3}.<ext> — the names the landing
       # downloads page and scripts/install.sh expect on the release.
       - name: Stage release artifacts
         run: |
           mkdir -p release
           for v in v2 v3; do
             for ext in zip xpi crx; do
-              src="packages/extensions/browsers/download/$v/instagram-downloader.$ext"
-              [ -f "$src" ] && cp "$src" "release/instagram-downloader-$v.$ext"
+              src="packages/extensions/browsers/download/$v/instagram-companion.$ext"
+              [ -f "$src" ] && cp "$src" "release/instagram-companion-$v.$ext"
             done
           done
-          src="packages/extensions/browsers/download/instagram-downloader-safari.zip"
-          [ -f "$src" ] && cp "$src" "release/instagram-downloader-safari.zip"
+          src="packages/extensions/browsers/download/instagram-companion-safari.zip"
+          [ -f "$src" ] && cp "$src" "release/instagram-companion-safari.zip"
           ls -la release/
 
       - name: Upload extension artifacts

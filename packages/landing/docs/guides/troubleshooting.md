@@ -10,7 +10,7 @@ order: 12
 - **Wrong site** — the extension only runs on `instagram.com` and
   `www.instagram.com`. Menu items are registered with `documentUrlPatterns`, so
   they never show on other sites.
-- **Extension disabled** — click the toolbar icon and check **Enabled**.
+- **Extension disabled** — hover the floating widget and check **Enabled**.
 - **Browser mismatch** — make sure you loaded the build for your browser
   (`dist/v3` for Chromium/Firefox MV3, `dist/v2` for legacy).
 - **Page needs a reload** — content scripts inject at page load; refresh
@@ -56,7 +56,7 @@ the MV2 `.zip` with a permanent-install workaround.
 
 ## Still stuck?
 
-Open `chrome://extensions` → Instagram Downloader → **service worker** (inspect)
+Open `chrome://extensions` → Instagram Companion → **service worker** (inspect)
 for background logs, or the page console on instagram.com for content-script
 logs. The extension ships a tagged logger (`Background:`, `Content:`) — errors
 there usually name the failing step.

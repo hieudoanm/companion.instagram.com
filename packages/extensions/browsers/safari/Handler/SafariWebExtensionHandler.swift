@@ -2,7 +2,7 @@ import SafariServices
 import os.log
 
 private let logger = Logger(
-    subsystem: "com.hieudoan.instagram-downloader.extension",
+    subsystem: "com.hieudoan.instagram-companion.extension",
     category: "SafariWebExtensionHandler"
 )
 

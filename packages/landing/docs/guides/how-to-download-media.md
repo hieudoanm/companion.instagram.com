@@ -6,7 +6,7 @@ order: 10
 # How to download media
 
 The extension adds three entries to the right-click menu on instagram.com, plus
-a toolbar popup for bulk downloads.
+a hover-expanding floating widget for bulk downloads and settings.
 
 ## Download one image
 
@@ -37,9 +37,9 @@ and the post's full media set is collected.
 
 ## Download everything on the page
 
-Click the extension icon → **Download all media on this page**. The popup sends
-a page-wide collect request; every rendered post/article is scanned and queued
-at once. Large feeds take a moment — watch the browser's download shelf.
+Hover the floating circle at the top-right of instagram.com and click **Download
+all media**. Every rendered post/article is scanned and queued at once. Large
+feeds take a moment — watch the browser's download shelf.
 
 ## Where files go
 
@@ -58,6 +58,6 @@ Downloads/Instagram/post/03.jpg        # when no shortcode is found
 
 ## Enable / disable
 
-The popup toggle controls everything: context-menu entries and popup downloads
-both check `storage.sync.enabled` (default **on**) before doing any work. The
-setting syncs across browsers where the extension is installed.
+The widget's **Enabled** toggle controls everything: context-menu downloads and
+widget downloads both check `storage.sync.enabled` (default **on**) before doing
+any work. The setting syncs across browsers where the extension is installed.

@@ -26,12 +26,12 @@ usage() {
 Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
-               download/v3/instagram-downloader.zip for
+               download/v3/instagram-companion.zip for
                Chrome/Edge/Chromium (default)
   --firefox    Build the MV3 extension and install
-               download/v3/instagram-downloader.xpi for Firefox ≥ 109
+               download/v3/instagram-companion.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
-               download/v2/instagram-downloader.zip for older browsers
+               download/v2/instagram-companion.zip for older browsers
   --all        Build and install both --chrome and --firefox
 
 DEST is the extension directory for --chrome/--legacy, or the download
@@ -66,9 +66,9 @@ build_extension() {
   (cd "$REPO_ROOT" && pnpm install --frozen-lockfile)
   log "Building extension package (webpack + dist + artifacts)"
   (cd "$BROWSER_DIR" && pnpm run build)
-  local xpi_v3="$BROWSER_DIR/download/v3/instagram-downloader.xpi"
-  local zip_v3="$BROWSER_DIR/download/v3/instagram-downloader.zip"
-  local zip_v2="$BROWSER_DIR/download/v2/instagram-downloader.zip"
+  local xpi_v3="$BROWSER_DIR/download/v3/instagram-companion.xpi"
+  local zip_v3="$BROWSER_DIR/download/v3/instagram-companion.zip"
+  local zip_v2="$BROWSER_DIR/download/v2/instagram-companion.zip"
   [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after build"
   [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after build"
   [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after build"
@@ -78,9 +78,9 @@ build_extension() {
 install_chrome() {
   build_extension
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-downloader/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/chrome-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v3/instagram-downloader.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/v3/instagram-companion.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -98,15 +98,15 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$BROWSER_DIR/download/v3/instagram-downloader.xpi" \
-    "$dir/instagram-downloader-v3.xpi"
-  log "Installed $dir/instagram-downloader-v3.xpi"
+  cp "$BROWSER_DIR/download/v3/instagram-companion.xpi" \
+    "$dir/instagram-companion-v3.xpi"
+  log "Installed $dir/instagram-companion-v3.xpi"
   cat <<EOF
 
 Next steps (Firefox ≥ 109):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/instagram-downloader-v3.xpi
+       $dir/instagram-companion-v3.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF
@@ -116,9 +116,9 @@ EOF
 install_legacy() {
   build_extension
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-downloader/legacy-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/legacy-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v2/instagram-downloader.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/v2/instagram-companion.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

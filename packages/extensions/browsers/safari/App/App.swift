@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct InstagramDownloaderApp: App {
+struct InstagramCompanionApp: App {
     var body: some Scene {
         Settings {
-            Text("Instagram Downloader is enabled in Safari → Settings → Extensions.")
+            Text("Instagram Companion is enabled in Safari → Settings → Extensions.")
                 .padding()
         }
     }

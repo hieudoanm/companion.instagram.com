@@ -48,10 +48,17 @@ const setBlocked = (article: Element, kind: string | null): void => {
   }
 };
 
+const isNearViewport = (article: Element): boolean => {
+  const rect = article.getBoundingClientRect();
+  const viewportHeight = window.innerHeight || 1;
+  const margin = viewportHeight * 0.25;
+  return rect.top < viewportHeight + margin && rect.bottom > -margin;
+};
+
 /**
- * Hide every feed article matching the enabled filters and restore any that
- * no longer match (flags flipped off, DOM recycled). Returns the number of
- * articles hidden by this pass.
+ * Hide matching feed articles as they approach the viewport and restore them
+ * when they no longer match. Distant matches stay in the layout so infinite
+ * scroll does not fetch continuously while the page is at rest.
  */
 export const applyFeedFilters = (
   root: ParentNode,
@@ -59,16 +66,25 @@ export const applyFeedFilters = (
 ): number => {
   if (!isFeedPage(window.location.pathname)) return 0;
 
-  let hidden = 0;
-  for (const article of articlesIn(root)) {
+  const decisions = articlesIn(root).map((article) => {
     const reel = isReel(article);
     const sponsored = isSponsored(article);
-    const kind =
+    const matches =
       reel && flags.reels
         ? 'reel'
         : sponsored && flags.sponsored
           ? 'sponsored'
           : null;
+    const alreadyBlocked = article.hasAttribute(BLOCKED_ATTR);
+    return {
+      article,
+      kind:
+        matches && (alreadyBlocked || isNearViewport(article)) ? matches : null,
+    };
+  });
+
+  let hidden = 0;
+  for (const { article, kind } of decisions) {
     const wasBlocked = article.hasAttribute(BLOCKED_ATTR);
     setBlocked(article, kind);
     if (kind && !wasBlocked) hidden += 1;
@@ -100,5 +116,11 @@ export const startFeedBlocker = (
     childList: true,
     subtree: true,
   });
-  return () => observer.disconnect();
+  window.addEventListener('scroll', schedule, { capture: true, passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('scroll', schedule, true);
+    window.removeEventListener('resize', schedule);
+  };
 };

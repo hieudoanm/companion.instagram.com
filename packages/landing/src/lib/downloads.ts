@@ -24,11 +24,11 @@ export const browserExtensionDownloads: DownloadItem[] = [
     links: [
       {
         label: 'Chrome (.crx)',
-        href: releaseDownloadUrl('instagram-downloader-v3.crx'),
+        href: releaseDownloadUrl('instagram-companion-v3.crx'),
       },
       {
         label: 'Zip (.zip)',
-        href: releaseDownloadUrl('instagram-downloader-v3.zip'),
+        href: releaseDownloadUrl('instagram-companion-v3.zip'),
       },
     ],
   },
@@ -39,11 +39,11 @@ export const browserExtensionDownloads: DownloadItem[] = [
     links: [
       {
         label: 'Firefox (.xpi)',
-        href: releaseDownloadUrl('instagram-downloader-v3.xpi'),
+        href: releaseDownloadUrl('instagram-companion-v3.xpi'),
       },
       {
         label: 'MV2 (.zip)',
-        href: releaseDownloadUrl('instagram-downloader-v2.zip'),
+        href: releaseDownloadUrl('instagram-companion-v2.zip'),
       },
     ],
   },
@@ -53,7 +53,7 @@ export const browserExtensionDownloads: DownloadItem[] = [
     links: [
       {
         label: 'Safari (.zip)',
-        href: releaseDownloadUrl('instagram-downloader-safari.zip'),
+        href: releaseDownloadUrl('instagram-companion-safari.zip'),
       },
     ],
   },

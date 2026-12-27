@@ -3,7 +3,7 @@ digraph tracers {
   node [shape=box];
   edge [dir=forward];
 
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" [label="InstagramDownloaderApp\nclass", color="green"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" [label="InstagramCompanionApp\nclass", color="green"];
   "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" [label="SafariWebExtensionHandler\nclass", color="green"];
   "constant:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest.response" [label="response\nconstant", color="gray"];
   "constant:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::logger" [label="logger\nconstant", color="gray"];
@@ -769,7 +769,7 @@ digraph tracers {
   "package:" [label="package:\npackage", color="cyan"];
   "package:packages/extensions/browsers" [label="package:packages/extensions/browsers\npackage", color="cyan"];
   "package:packages/landing" [label="package:packages/landing\npackage", color="cyan"];
-  "property:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp.body" [label="body\nproperty", color="gray"];
+  "property:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp.body" [label="body\nproperty", color="gray"];
   "property:packages/extensions/browsers/src/features/blocker/blocker.ts::FeedFilterFlags.reels" [label="reels\nproperty", color="gray"];
   "property:packages/extensions/browsers/src/features/blocker/blocker.ts::FeedFilterFlags.sponsored" [label="sponsored\nproperty", color="gray"];
   "property:packages/extensions/browsers/src/features/save-images/download.ts::bestImageUrl.currentSrc" [label="currentSrc\nproperty", color="gray"];
@@ -991,12 +991,12 @@ digraph tracers {
   "variable:packages/landing/src/lib/docs.ts::addHeadingIds.id" [label="id\nvariable", color="gray"];
   "variable:packages/landing/src/lib/docs.ts::resolveHref.escaped" [label="escaped\nvariable", color="gray"];
 
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "external:swift:Settings" [label="calls", style="bold"];
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "external:swift:Text" [label="calls", style="bold"];
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "unresolved:swift:padding" [label="calls", style="dotted"];
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "unresolved:swift:App" [label="inherits", style="dotted"];
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "unresolved:swift:App" [label="uses_type", style="dotted"];
-  "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" -> "unresolved:swift:Scene" [label="uses_type", style="dotted"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "external:swift:Settings" [label="calls", style="bold"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "external:swift:Text" [label="calls", style="bold"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "unresolved:swift:padding" [label="calls", style="dotted"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "unresolved:swift:App" [label="inherits", style="dotted"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "unresolved:swift:App" [label="uses_type", style="dotted"];
+  "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" -> "unresolved:swift:Scene" [label="uses_type", style="dotted"];
   "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" -> "unresolved:swift:NSObject" [label="inherits", style="dotted"];
   "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" -> "unresolved:swift:NSExtensionRequestHandling" [label="implements", style="dotted"];
   "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" -> "unresolved:swift:NSExtensionRequestHandling" [label="uses_type", style="dotted"];
@@ -1050,9 +1050,9 @@ digraph tracers {
   "file:packages/extensions/browsers/eslint.config.mts" -> "external:unknown:eslint/config" [label="imports", style="dashed"];
   "file:packages/extensions/browsers/eslint.config.mts" -> "external:unknown:globals" [label="imports", style="dashed"];
   "file:packages/extensions/browsers/eslint.config.mts" -> "external:unknown:typescript-eslint" [label="imports", style="dashed"];
-  "file:packages/extensions/browsers/safari/App/App.swift" -> "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" [label="contains", style="solid"];
+  "file:packages/extensions/browsers/safari/App/App.swift" -> "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" [label="contains", style="solid"];
   "file:packages/extensions/browsers/safari/App/App.swift" -> "module:packages/extensions/browsers/safari/App/App.swift" [label="contains", style="solid"];
-  "file:packages/extensions/browsers/safari/App/App.swift" -> "property:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp.body" [label="contains", style="solid"];
+  "file:packages/extensions/browsers/safari/App/App.swift" -> "property:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp.body" [label="contains", style="solid"];
   "file:packages/extensions/browsers/safari/App/App.swift" -> "external:unknown:SwiftUI" [label="imports", style="dashed"];
   "file:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift" -> "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" [label="contains", style="solid"];
   "file:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift" -> "constant:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest.response" [label="contains", style="solid"];
@@ -2369,8 +2369,8 @@ digraph tracers {
   "method:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest" -> "unresolved:swift:completeRequest" [label="calls", style="dotted"];
   "method:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest" -> "unresolved:swift:info" [label="calls", style="dotted"];
   "method:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest" -> "unresolved:swift:NSExtensionContext" [label="uses_type", style="dotted"];
-  "module:packages/extensions/browsers/safari/App/App.swift" -> "class:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp" [label="defines", style="solid"];
-  "module:packages/extensions/browsers/safari/App/App.swift" -> "property:packages/extensions/browsers/safari/App/App.swift::InstagramDownloaderApp.body" [label="defines", style="solid"];
+  "module:packages/extensions/browsers/safari/App/App.swift" -> "class:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp" [label="defines", style="solid"];
+  "module:packages/extensions/browsers/safari/App/App.swift" -> "property:packages/extensions/browsers/safari/App/App.swift::InstagramCompanionApp.body" [label="defines", style="solid"];
   "module:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift" -> "external:swift:Logger" [label="calls", style="bold"];
   "module:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift" -> "class:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler" [label="defines", style="solid"];
   "module:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift" -> "constant:packages/extensions/browsers/safari/Handler/SafariWebExtensionHandler.swift::SafariWebExtensionHandler.beginRequest.response" [label="defines", style="solid"];

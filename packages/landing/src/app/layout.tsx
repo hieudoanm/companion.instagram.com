@@ -95,7 +95,7 @@ const JSON_LD = {
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Instagram Media Downloader',
+      name: 'Instagram Companion',
       applicationCategory: 'BrowserApplication',
       description:
         'Browser extension that downloads the highest-quality version of Instagram images and videos via the right-click context menu.',

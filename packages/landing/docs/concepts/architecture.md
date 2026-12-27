@@ -5,8 +5,8 @@ order: 20
 
 # Architecture
 
-Instagram Downloader is a small Manifest V3/V2 extension — three entries, one
-shared message protocol, no build-time framework.
+Instagram Companion is a small Manifest V3/V2 extension — two entries plus an
+in-page control widget, one shared message protocol, no build-time framework.
 
 ## Entries
 
@@ -14,7 +14,7 @@ shared message protocol, no build-time framework.
 | ------------ | -------------------------------------------------------------------------------------------------------------------- |
 | `background` | Service worker: registers context menus, forwards collect requests, queues `chrome.downloads`                        |
 | `content`    | Runs only on instagram.com: tracks right-click position, collects media URLs from the DOM, honors the enabled toggle |
-| `popup`      | Toolbar UI: enable/disable toggle (`storage.sync`) + "download all on page" button                                   |
+| `widget`     | In-page UI: quick actions, enable/feed-filter toggles (`storage.sync`) + "download all media" button                 |
 
 ## Message flow
 
@@ -31,8 +31,8 @@ right-click ──► background (contextMenus.onClicked)
                ~/Downloads/Instagram/…
 ```
 
-All actions are constants in `shared/messages.ts` — background, content, and
-popup import them; there are no string-literal action names.
+All actions are constants in `shared/messages.ts` — background, content, and the
+widget import them; there are no string-literal action names.
 
 ## DOM collection (`features/save-images/insta.ts`)
 
@@ -49,7 +49,7 @@ background and is unit-tested under vitest/jsdom.
 
 One TypeScript source, webpack dual build: `dist/v3` (MV3) and `dist/v2` (MV2
 for legacy Firefox). `make package` emits
-`instagram-downloader-v{2,3}.{zip,xpi,crx}`; `make lint` runs `web-ext lint` on
+`instagram-companion-v{2,3}.{zip,xpi,crx}`; `make lint` runs `web-ext lint` on
 both.
 
 ## Permissions surface

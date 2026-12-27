@@ -3,24 +3,21 @@ import {
   COLLECT_PAGE_ACTION,
   DOWNLOAD_ACTION,
   ENABLED_KEY,
-} from '../shared/messages';
+} from '@/shared/messages';
 import type {
   CollectRequest,
   CollectResult,
   DownloadRequest,
   ImageItem,
-} from '../shared/messages';
-import {
-  buildFilename,
-  mediaExtension,
-} from '../features/save-images/download';
-import { createLogger } from '../shared/logger';
+} from '@/shared/messages';
+import { buildFilename, mediaExtension } from '@/features/save-images/download';
+import { createLogger } from '@/shared/logger';
 
 const log = createLogger('Background:');
 
-const MENU_IMAGE_ID = 'instagram-downloader-image';
-const MENU_VIDEO_ID = 'instagram-downloader-video';
-const MENU_POST_ID = 'instagram-downloader-post';
+const MENU_IMAGE_ID = 'instagram-companion-image';
+const MENU_VIDEO_ID = 'instagram-companion-video';
+const MENU_POST_ID = 'instagram-companion-post';
 const INSTAGRAM_MATCHES = [
   'https://www.instagram.com/*',
   'https://instagram.com/*',

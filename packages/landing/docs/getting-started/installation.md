@@ -5,7 +5,7 @@ order: 2
 
 # Installation
 
-Instagram Downloader ships two manifest builds from the same source: **MV3** for
+Instagram Companion ships two manifest builds from the same source: **MV3** for
 modern browsers and **MV2** for legacy Firefox.
 
 ## Install script (recommended)

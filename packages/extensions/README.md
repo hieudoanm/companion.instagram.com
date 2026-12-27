@@ -1,6 +1,6 @@
 # packages/extensions — Instagram Companion browser extension
 
-`@instagram/browser` — Instagram image downloader plus feed cleanup.
+`instagram-companion` — Instagram Companion media downloader plus feed cleanup.
 TypeScript, MV3 (Chromium) + V2 (Firefox) from one sourcebase, webpack dual
 build, vitest. See `browsers/AGENTS.md` for details.
 
@@ -13,10 +13,10 @@ build, vitest. See `browsers/AGENTS.md` for details.
 
 ## Layout
 
-- `browsers/src/background/index.ts`, `src/content/index.ts`,
-  `src/popup/index.ts` — the three extension entries
-- `browsers/src/features/save-images/` — `download.ts` (DOM-free),
-  `insta.ts` (content-only scraping) + tests
+- `browsers/src/background/index.ts` and `src/content/index.ts` — the two
+  extension entries; `features/floating-widget/` provides the in-page controls
+- `browsers/src/features/save-images/` — `download.ts` (DOM-free), `insta.ts`
+  (content-only scraping) + tests
 - `browsers/src/features/blocker/` — `blocker.ts` feed filter + tests
 - `browsers/src/shared/` — `messages.ts` action constants/types, `logger.ts`
 - `browsers/public/manifest/v2|v3/` — MV2 + MV3 manifests (kept in sync)

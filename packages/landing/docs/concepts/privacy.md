@@ -5,11 +5,11 @@ order: 21
 
 # Privacy
 
-Instagram Downloader is local-only by design.
+Instagram Companion is local-only by design.
 
 ## What it does
 
-- Adds context-menu items and a popup on instagram.com.
+- Adds context-menu items and an in-page floating widget on instagram.com.
 - Reads image/video URLs from the DOM of pages you are already viewing.
 - Passes those URLs to `chrome.downloads`, which fetches them with your normal
   browser session — the same request Instagram's own UI would make.
@@ -27,9 +27,10 @@ Instagram Downloader is local-only by design.
 
 ## Data stored
 
-A single `storage.sync` boolean — `enabled` (default `true`) — so the toggle
-persists and syncs across your browsers. That's the entire local footprint;
-there are no caches, databases, or history files.
+Three `storage.sync` booleans — `enabled`, `blockReels`, and `blockSponsored`
+(all default `true`) — so the widget toggles persist and sync across your
+browsers. That's the entire local footprint; there are no caches, databases, or
+history files.
 
 ## Downloads folder
 

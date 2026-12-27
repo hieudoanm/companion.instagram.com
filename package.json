@@ -2,7 +2,7 @@
   "name": "@instagram/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Instagram Companion — Instagram image downloader browser extension and landing site",
+  "description": "Instagram Companion — browser extension and landing site",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -20,8 +20,8 @@
     "test": "turbo run test --concurrency=1",
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
-    "extension:build": "pnpm --filter @instagram/browser build",
-    "extension:package": "pnpm --filter @instagram/browser build",
+    "extension:build": "pnpm --filter instagram-companion build",
+    "extension:package": "pnpm --filter instagram-companion build",
     "landing:build": "pnpm --filter @instagram/landing build",
     "landing:dev": "pnpm --filter @instagram/landing dev",
     "prepare": "husky || true"

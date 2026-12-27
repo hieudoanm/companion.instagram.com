@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "6A6F081B5C08891AECD5C833"
-               BuildableName = "InstagramDownloader.app"
-               BlueprintName = "InstagramDownloader"
-               ReferencedContainer = "container:InstagramDownloader.xcodeproj">
+               BlueprintIdentifier = "8E934050158145F018F6D538"
+               BuildableName = "InstagramCompanion.app"
+               BlueprintName = "InstagramCompanion"
+               ReferencedContainer = "container:InstagramCompanion.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,10 +30,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1BF99D05291C8D36B9AE5746"
-               BuildableName = "InstagramDownloaderExtension.appex"
-               BlueprintName = "InstagramDownloaderExtension"
-               ReferencedContainer = "container:InstagramDownloader.xcodeproj">
+               BlueprintIdentifier = "84F7829EFAAA41E83B4D8717"
+               BuildableName = "InstagramCompanionExtension.appex"
+               BlueprintName = "InstagramCompanionExtension"
+               ReferencedContainer = "container:InstagramCompanion.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,10 +47,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6A6F081B5C08891AECD5C833"
-            BuildableName = "InstagramDownloader.app"
-            BlueprintName = "InstagramDownloader"
-            ReferencedContainer = "container:InstagramDownloader.xcodeproj">
+            BlueprintIdentifier = "8E934050158145F018F6D538"
+            BuildableName = "InstagramCompanion.app"
+            BlueprintName = "InstagramCompanion"
+            ReferencedContainer = "container:InstagramCompanion.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -70,10 +70,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6A6F081B5C08891AECD5C833"
-            BuildableName = "InstagramDownloader.app"
-            BlueprintName = "InstagramDownloader"
-            ReferencedContainer = "container:InstagramDownloader.xcodeproj">
+            BlueprintIdentifier = "8E934050158145F018F6D538"
+            BuildableName = "InstagramCompanion.app"
+            BlueprintName = "InstagramCompanion"
+            ReferencedContainer = "container:InstagramCompanion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -87,10 +87,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "6A6F081B5C08891AECD5C833"
-            BuildableName = "InstagramDownloader.app"
-            BlueprintName = "InstagramDownloader"
-            ReferencedContainer = "container:InstagramDownloader.xcodeproj">
+            BlueprintIdentifier = "8E934050158145F018F6D538"
+            BuildableName = "InstagramCompanion.app"
+            BlueprintName = "InstagramCompanion"
+            ReferencedContainer = "container:InstagramCompanion.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

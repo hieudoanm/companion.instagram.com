@@ -1,6 +1,6 @@
 .PHONY: lint build zip xpi crx safari clean
 
-EXTENSION_NAME := instagram-downloader
+EXTENSION_NAME := instagram-companion
 SOURCE_DIR_V2 := ./dist/v2
 SOURCE_DIR_V3 := ./dist/v3
 ARTIFACTS_DIR := $(CURDIR)/download
@@ -28,6 +28,7 @@ build: zip xpi crx
 zip:
 	mkdir -p $(ARTIFACTS_DIR_V2)
 	mkdir -p $(ARTIFACTS_DIR_V3)
+	rm -f $(ZIP_FILE_V2) $(ZIP_FILE_V3)
 	cd $(SOURCE_DIR_V2) && zip -r $(ZIP_FILE_V2) .
 	cd $(SOURCE_DIR_V3) && zip -r $(ZIP_FILE_V3) .
 
@@ -56,20 +57,20 @@ crx:
 # regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
 # for a signed build; default is ad-hoc.
 SAFARI_DIR := safari
-SAFARI_APP := Instagram Downloader
+SAFARI_APP := Instagram Companion
 SAFARI_IDENTITY ?= -
 
 safari:
 	@test -d $(SOURCE_DIR_V3) || pnpm build
 	rsync -a --delete --exclude .gitkeep $(SOURCE_DIR_V3)/ $(SAFARI_DIR)/Resources/
-	xcodebuild -project $(SAFARI_DIR)/InstagramDownloader.xcodeproj \
-		-scheme InstagramDownloader -configuration Release \
+	xcodebuild -project $(SAFARI_DIR)/InstagramCompanion.xcodeproj \
+		-scheme InstagramCompanion -configuration Release \
 		-derivedDataPath $(SAFARI_DIR)/build/dd \
 		CODE_SIGN_IDENTITY="$(SAFARI_IDENTITY)" build
 	mkdir -p $(ARTIFACTS_DIR)
-	rm -f $(ARTIFACTS_DIR)/instagram-downloader-safari.zip
+	rm -f $(ARTIFACTS_DIR)/instagram-companion-safari.zip
 	cd "$(SAFARI_DIR)/build/dd/Build/Products/Release" && \
-		zip -r -y $(ARTIFACTS_DIR)/instagram-downloader-safari.zip "$(SAFARI_APP).app"
+		zip -r -y $(ARTIFACTS_DIR)/instagram-companion-safari.zip "$(SAFARI_APP).app"
 
 clean:
 	rm -rf $(ARTIFACTS_DIR)

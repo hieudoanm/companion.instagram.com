@@ -1,8 +1,9 @@
 # Instagram Companion
 
-[![CI](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml/badge.svg)](https://github.com/hieudoanm/companion.instagram.com/actions/workflows/ci.yaml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Instagram image downloader — a browser extension that saves images from
+Instagram Companion — a browser extension that saves images and videos from
 instagram.com posts via the right-click context menu, plus a static Next.js
 landing page with a downloads section.
 
@@ -21,7 +22,7 @@ instagram.com/
 ├── packages/
 │   ├── landing/                  # Next.js static-export site → GitHub Pages
 │   └── extensions/
-│       └── browsers/             # Instagram Downloader (webpack, MV2 + MV3)
+│       └── browsers/             # Instagram Companion (webpack, MV2 + MV3)
 ├── assets/                       # canonical branding/demo asset sources
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```
@@ -49,8 +50,8 @@ Extension specifics: see `packages/extensions/browsers/README.md` and
 - `basePath`/`assetPrefix` are `/companion.instagram.com` in production builds.
 - Canonical images live in `assets/`; `assets/svg-to-png.sh` renders PNGs and
   `assets/sync-assets.sh` publishes branding into `packages/landing/public/`.
-- Husky hooks: `pre-commit` runs lint-staged (Prettier), `commit-msg`
-  enforces Conventional Commits via commitlint.
+- Husky hooks: `pre-commit` runs lint-staged (Prettier), `commit-msg` enforces
+  Conventional Commits via commitlint.
 - Do not commit `out/`, `.next/`, `node_modules/`, `dist/`, `download/`, or
   generated payloads.
 
