@@ -78,7 +78,7 @@ See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
-Extension implemented (webpack dual build, context menus for image/video/ post
+Extension implemented (Vite dual build, context menus for image/video/ post
 scopes, Shadow-DOM floating widget, `chrome.downloads` flow); landing deployed;
 canonical icons under `assets/branding` synced to both packages; unit-test
 coverage is enforced in CI.

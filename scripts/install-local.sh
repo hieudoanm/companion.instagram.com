@@ -26,12 +26,12 @@ usage() {
 Usage: install-local.sh [--chrome|--firefox|--legacy|--all] [DEST]
 
   --chrome     Build the MV3 extension and unpack
-               download/v3/instagram-companion.zip for
+               download/instagram-companion-v3.zip for
                Chrome/Edge/Chromium (default)
   --firefox    Build the MV3 extension and install
-               download/v3/instagram-companion.xpi for Firefox ≥ 109
+               download/instagram-companion-v3.xpi for Firefox ≥ 109
   --legacy     Build the MV2 extension and unpack
-               download/v2/instagram-companion.zip for older browsers
+               download/instagram-companion-v2.zip for older browsers
   --all        Build and install both --chrome and --firefox
 
 DEST is the extension directory for --chrome/--legacy, or the download
@@ -64,14 +64,14 @@ build_extension() {
   command -v make >/dev/null 2>&1 || die "make not found"
   log "Installing workspace dependencies (if needed)"
   (cd "$REPO_ROOT" && pnpm install --frozen-lockfile)
-  log "Building extension package (webpack + dist + artifacts)"
-  (cd "$BROWSER_DIR" && pnpm run build)
-  local xpi_v3="$BROWSER_DIR/download/v3/instagram-companion.xpi"
-  local zip_v3="$BROWSER_DIR/download/v3/instagram-companion.zip"
-  local zip_v2="$BROWSER_DIR/download/v2/instagram-companion.zip"
-  [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after build"
-  [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after build"
-  [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after build"
+  log "Building extension package (vite + dist + artifacts)"
+  (cd "$BROWSER_DIR" && make package)
+  local xpi_v3="$BROWSER_DIR/download/instagram-companion-v3.xpi"
+  local zip_v3="$BROWSER_DIR/download/instagram-companion-v3.zip"
+  local zip_v2="$BROWSER_DIR/download/instagram-companion-v2.zip"
+  [[ -f "$xpi_v3" ]] || die "Expected $xpi_v3 after make package"
+  [[ -f "$zip_v3" ]] || die "Expected $zip_v3 after make package"
+  [[ -f "$zip_v2" ]] || die "Expected $zip_v2 after make package"
 }
 
 # --- Chrome/Edge/Chromium (MV3 .zip, unpacked) ------------------------------
@@ -80,7 +80,7 @@ install_chrome() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/chrome-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v3/instagram-companion.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/instagram-companion-v3.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -98,7 +98,7 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  cp "$BROWSER_DIR/download/v3/instagram-companion.xpi" \
+  cp "$BROWSER_DIR/download/instagram-companion-v3.xpi" \
     "$dir/instagram-companion-v3.xpi"
   log "Installed $dir/instagram-companion-v3.xpi"
   cat <<EOF
@@ -118,7 +118,7 @@ install_legacy() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/legacy-extension"
   mkdir -p "$dir"
-  unzip -q -o "$BROWSER_DIR/download/v2/instagram-companion.zip" -d "$dir"
+  unzip -q -o "$BROWSER_DIR/download/instagram-companion-v2.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

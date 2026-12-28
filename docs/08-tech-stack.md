@@ -2,7 +2,7 @@
 
 | Layer        | Technology                                                 |
 | ------------ | ---------------------------------------------------------- |
-| Extension    | TypeScript, webpack, WebExtension MV2 + MV3                |
+| Extension    | TypeScript, Vite, WebExtension MV2 + MV3                   |
 | DOM          | Content script on instagram.com only                       |
 | Downloads    | `chrome.downloads` API                                     |
 | Landing      | Next.js 16 App Router, React, TS                           |

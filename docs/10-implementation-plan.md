@@ -2,7 +2,7 @@
 
 Delivered phases:
 
-1. **Extension core** — context menus, collect→download flow, MV2+MV3 webpack
+1. **Extension core** — context menus, collect→download flow, MV2+MV3 Vite
    builds, floating widget, packaging.
 2. **Video support** — `<video>` collection, `video` context scope, kind-aware
    extensions/filenames, mixed-media post/page collection.

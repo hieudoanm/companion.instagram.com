@@ -1,7 +1,7 @@
 # 11 — Deployment
 
 - **Extension:** `make package` →
-  `download/v2|v3/instagram-companion. {zip,xpi,crx}` attached to GitHub
+  `download/instagram-companion-v{2,3}.{zip,xpi,crx}` attached to GitHub
   Releases; `scripts/install.sh` resolves them (`install-local.sh` builds from
   source).
 - **Landing:** `pnpm build` → `packages/landing/out` → GitHub Pages at

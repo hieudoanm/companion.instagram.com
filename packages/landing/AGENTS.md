@@ -32,7 +32,8 @@ pnpm run typecheck
 - `src/lib/site.ts` — repository URL, site URL (`NEXT_PUBLIC_SITE_URL`), name,
   tagline.
 - `src/lib/downloads.ts` — maps release artifact names to GitHub Releases URLs.
-  Artifact names must stay in sync with `packages/extensions/browsers/Makefile`
+  Artifact names must stay in sync with
+  `packages/extensions/browsers/typescript/Makefile`
   (`instagram-companion-v2|v3.{zip,xpi,crx}`).
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`/`og.svg`,
   `robots.txt`, `llms.txt`, `humans.txt`, `manifest.json`, served under

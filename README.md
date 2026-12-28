@@ -22,7 +22,9 @@ instagram.com/
 ├── packages/
 │   ├── landing/                  # Next.js static-export site → GitHub Pages
 │   └── extensions/
-│       └── browsers/             # Instagram Companion (webpack, MV2 + MV3)
+│       └── browsers/             # Instagram Companion workspace
+│           ├── typescript/        # Vite + TypeScript web extension (MV2 + MV3)
+│           └── swift/             # Swift/Xcode Safari wrapper
 ├── assets/                       # canonical branding/demo asset sources
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```

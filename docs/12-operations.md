@@ -21,8 +21,8 @@
 pnpm install
 pnpm typecheck && pnpm lint && pnpm test && pnpm build   # workspace
 cd packages/extensions/browsers
-make build      # webpack → dist/v2 + dist/v3, then make build (zip/xpi)
-make package    # + download/v{2,3}/instagram-companion.{zip,xpi,crx}
+make build      # Vite → typescript/dist/v2 + typescript/dist/v3
+make package    # + download/instagram-companion-v{2,3}.{zip,xpi,crx}
 ```
 
 ## Assets
@@ -44,14 +44,15 @@ Edit `assets/branding/svg/*` — never hand-edit generated PNGs/ICOs.
 ## Releases
 
 Artifacts attach to GitHub Releases;
-`download/v{2,3}/ instagram-companion.{zip,xpi,crx}` names are the contract
+`download/instagram-companion-v{2,3}.{zip,xpi,crx}` names are the contract
 shared by the Makefile, install scripts, and
 `packages/landing/src/lib/downloads.ts`.
 
 ## Debugging
 
-- Collection issues: load `dist/v3` unpacked, right-click posts, watch the
-  content-script console (`[Insta:]`/`[Content:]`/`[Background:]` log prefixes).
+- Collection issues: load `typescript/dist/v3` unpacked, right-click posts,
+  watch the content-script console (`[Insta:]`/`[Content:]`/`[Background:]` log
+  prefixes).
 - "No media collected": check the post container selectors in `insta.ts` against
   current instagram.com DOM.
 - Video misses: confirm the `<video>` exposes an http(s) source

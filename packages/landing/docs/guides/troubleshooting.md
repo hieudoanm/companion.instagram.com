@@ -12,7 +12,8 @@ order: 12
   they never show on other sites.
 - **Extension disabled** — hover the floating widget and check **Enabled**.
 - **Browser mismatch** — make sure you loaded the build for your browser
-  (`dist/v3` for Chromium/Firefox MV3, `dist/v2` for legacy).
+  (`typescript/dist/v3` for Chromium/Firefox MV3, `typescript/dist/v2` for
+  legacy).
 - **Page needs a reload** — content scripts inject at page load; refresh
   instagram.com after installing or updating.
 

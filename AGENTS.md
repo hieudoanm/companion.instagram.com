@@ -15,7 +15,9 @@ companion.instagram.com/
 │   │   ├── src/components/
 │   │   │   └── molecules/        # shared Navbar/Hero/Features/CTA/Footer — byte-identical
 │   │   └── public/               # favicon, logo, og.png, robots/llms/humans.txt
-│   └── extensions/browsers/      # Instagram Companion (webpack + TypeScript, MV2 + MV3)
+│   └── extensions/browsers/      # Instagram Companion extension workspace
+│       ├── typescript/            # Vite + TypeScript web extension (MV2 + MV3)
+│       └── swift/                 # Swift/Xcode Safari wrapper
 ├── assets/                       # canonical branding/demo asset sources
 └── scripts/                      # install.sh / install-local.sh for the extension
 ```
@@ -37,15 +39,12 @@ pnpm format         # prettier --write
 Extension specifics (`packages/extensions/browsers`):
 
 ```bash
-pnpm --filter instagram-companion build     # webpack → dist/v2 + dist/v3, then make build
-pnpm --filter instagram-companion typecheck # tsc --noEmit
-pnpm --filter instagram-companion lint:check# eslint without --fix
-pnpm --filter instagram-companion test      # vitest
-make -C packages/extensions/browsers lint  # web-ext lint both builds
+make -C packages/extensions/browsers build     # Vite → typescript/dist/v2 + dist/v3
+make -C packages/extensions/browsers package   # + download/instagram-companion-v{2,3}.{zip,xpi,crx}
+make -C packages/extensions/browsers safari    # macOS Swift/Xcode wrapper package
+make -C packages/extensions/browsers lint-check# eslint without --fix
 ```
 
-`pnpm --filter instagram-companion build` explicitly runs `make build` after
-webpack, producing `download/{v2,v3}/{instagram-companion.zip,.xpi,.crx}`.
 Release asset names are `instagram-companion-v{2,3}.{zip,xpi,crx}` — keep
 `packages/landing/src/lib/downloads.ts` in sync.
 
@@ -68,8 +67,8 @@ Install the extension:
   `SectionHead`, `Terminal`, `ThemeToggle`; pass content via props.
 - **Themes** are `instagram` / `instagram-dark` via DaisyUI; Inter via
   `next/font`.
-- **Manifests stay in sync.** `public/manifest/v2|v3` must keep the same name,
-  version, icons, and `browser_specific_settings.gecko.id`.
+- **Manifests stay in sync.** `typescript/public/manifest/v2|v3` must keep the
+  same name, version, icons, and `browser_specific_settings.gecko.id`.
 - **Content scripts stay scoped** to `instagram.com` / `www.instagram.com`; do
   not widen host permissions. The extension makes no network requests outside
   `chrome.downloads`.

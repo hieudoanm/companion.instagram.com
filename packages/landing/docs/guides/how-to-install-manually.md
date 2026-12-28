@@ -47,9 +47,9 @@ or the
 
 ```sh
 cd packages/extensions/browsers
-pnpm install && pnpm build   # webpack → dist/v2 + dist/v3
-make package                  # optional: zip/xpi/crx artifacts
+make build     # Vite → typescript/dist/v2 + typescript/dist/v3
+make package   # optional: zip/xpi/crx artifacts in download/
 ```
 
-Then load `dist/v3` (MV3) or `dist/v2` (MV2) unpacked via the steps above.
-`make lint` runs `web-ext lint` on both builds before packaging.
+Then load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked via
+the steps above. CI runs `web-ext lint` on the MV2 build before packaging.

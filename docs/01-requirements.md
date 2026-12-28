@@ -19,14 +19,16 @@
   extensions (mp4/webm/mov/m4v); kind-aware fallback ext (`jpg`/`mp4`).
 - **FR-7** Enabled toggle in `storage.sync['enabled']` checked by both
   background and content script.
-- **FR-8** Dual MV2+MV3 builds from one webpack source; landing site with
-  `/downloads` and install scripts.
+- **FR-8** Dual MV2+MV3 builds from one Vite/TypeScript source; landing site
+  with `/downloads` and install scripts.
 
 ## Non-functional requirements
 
 - **NFR-1** `pnpm typecheck`/`lint`/`test`/`build` green; extension `make build`
-  produces `dist/v2`+`dist/v3`; `make package` zip/xpi/crx.
-- **NFR-2** Content script is DOM-only; `lib/download.ts` stays DOM-free and
+  produces `typescript/dist/v2`+`typescript/dist/v3`; `make package`
+  zip/xpi/crx.
+- **NFR-2** Content script is DOM-only;
+  `typescript/src/features/save-images/download.ts` stays DOM-free and
   side-effect-free.
 - **NFR-3** Static export only for landing; `basePath: /instagram.com`.
 - **NFR-4** Canonical icons live in `assets/branding/svg`; packages sync via

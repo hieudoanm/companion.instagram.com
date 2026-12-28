@@ -42,9 +42,12 @@ For permanent MV2 installation see
 
 ```sh
 git clone https://github.com/hieudoanm/companion.instagram.com
-cd companion.instagram.com/packages/extensions/browsers
-pnpm install && pnpm build    # produces dist/v2 + dist/v3
+cd companion.instagram.com
+pnpm install
+cd packages/extensions/browsers
+make build    # produces typescript/dist/v2 + typescript/dist/v3
 ```
 
-Load `dist/v3` (Chromium/Firefox MV3) or `dist/v2` (legacy) unpacked as above.
-`make package` produces the `.zip`/`.xpi`/`.crx` artifacts.
+Load `typescript/dist/v3` (Chromium/Firefox MV3) or `typescript/dist/v2`
+(legacy) unpacked as above. `make package` produces the `.zip`/`.xpi`/`.crx`
+artifacts.

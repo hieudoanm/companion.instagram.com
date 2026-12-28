@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  browser-extension:
-    name: Browser Extension
+  extension-quality:
+    name: Extension - Quality
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,50 +42,46 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck extension
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm run typecheck
 
       - name: Lint extension
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm run lint:check
 
       - name: Format check extension
-        working-directory: packages/extensions/browsers
+        working-directory: packages/extensions/browsers/typescript
         run: pnpm run format:check
 
-      - name: Test extension
-        working-directory: packages/extensions/browsers
-        run: pnpm run test
+      - name: Test extension (coverage)
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm run test:coverage
 
-      - name: Build extension
-        working-directory: packages/extensions/browsers
-        run: pnpm run build
+      - name: Build extension (MV2 + MV3)
+        working-directory: packages/extensions/browsers/typescript
+        run: make build
 
+      - name: Lint extension manifests (MV2)
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm exec web-ext lint --source-dir dist/v2
 
-      # Rename to instagram-companion-v{2,3}.<ext> — the names the landing
-      # downloads page and scripts/install.sh expect on the release.
-      - name: Stage release artifacts
-        run: |
-          mkdir -p release
-          for v in v2 v3; do
-            for ext in zip xpi crx; do
-              src="packages/extensions/browsers/download/$v/instagram-companion.$ext"
-              [ -f "$src" ] && cp "$src" "release/instagram-companion-$v.$ext"
-            done
-          done
-          ls -la release/
+      # Artifacts are already release-named as
+      # download/instagram-companion-v{2,3}.{zip,xpi,crx}.
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make zip xpi crx
 
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
           name: browser-extension
-          path: release/
+          path: packages/extensions/browsers/download
           if-no-files-found: error
           retention-days: 7
 
   safari-extension:
     name: Safari Extension
-    needs: browser-extension
+    needs: extension-quality
     # macOS is required for the Safari .appex packaging step (xcodebuild).
     runs-on: macos-latest
     steps:
@@ -103,9 +99,9 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Build extension
-        working-directory: packages/extensions/browsers
-        run: pnpm run build
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make package
       - name: Package Safari extension
         working-directory: packages/extensions/browsers
         run: make safari

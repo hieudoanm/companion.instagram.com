@@ -5,8 +5,8 @@
 #   assets/branding/svg/og.svg      -> packages/landing/public/og.png (1200x630)
 #   assets/branding/svg/logo.svg    -> packages/landing/public/logo.png (512)
 #   packages/landing/public/logo.svg-> packages/landing/public/favicon.ico (16/32/48/256)
-#   assets/branding/svg/icon.svg    -> packages/extensions/browsers/public/icons/icon.svg
-#   assets/branding/svg/icon.svg    -> packages/extensions/browsers/public/icons/{16,32,48,64,96,128}.png
+#   assets/branding/svg/icon.svg    -> packages/extensions/browsers/typescript/public/icons/icon.svg
+#   assets/branding/svg/icon.svg    -> packages/extensions/browsers/typescript/public/icons/{16,32,48,64,96,128}.png
 #
 # Requires rsvg-convert (librsvg); ImageMagick (magick) for favicon.ico.
 # Each target is synced only when its package directory exists.
@@ -16,7 +16,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANDING_SVG="$REPO_ROOT/assets/branding/svg"
 LANDING_PUBLIC="$REPO_ROOT/packages/landing/public"
-EXT_ICONS="$REPO_ROOT/packages/extensions/browsers/public/icons"
+EXT_ICONS="$REPO_ROOT/packages/extensions/browsers/typescript/public/icons"
 
 command -v rsvg-convert >/dev/null 2>&1 || {
   echo "rsvg-convert is required but not installed" >&2
@@ -73,5 +73,5 @@ if [ -d "$EXT_ICONS" ]; then
     echo "rendered extension icons (16/32/48/64/96/128)"
   fi
 else
-  echo "no packages/extensions/browsers/public/icons — skipping extension sync"
+  echo "no packages/extensions/browsers/typescript/public/icons — skipping extension sync"
 fi
