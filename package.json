@@ -1,5 +1,5 @@
 {
-  "name": "@instagram/workspace",
+  "name": "@companion.instagram.com/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Instagram Companion — browser extension and landing site",
@@ -20,10 +20,10 @@
     "test": "turbo run test --concurrency=1",
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
-    "extension:build": "pnpm --filter instagram-companion build",
-    "extension:package": "pnpm --filter instagram-companion package",
-    "landing:build": "pnpm --filter @instagram/landing build",
-    "landing:dev": "pnpm --filter @instagram/landing dev",
+    "extension:build": "pnpm --filter @companion.instagram.com/browser build",
+    "extension:package": "pnpm --filter @companion.instagram.com/browser package",
+    "landing:build": "pnpm --filter @companion.instagram.com/landing build",
+    "landing:dev": "pnpm --filter @companion.instagram.com/landing dev",
     "prepare": "husky || true"
   },
   "lint-staged": {

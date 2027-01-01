@@ -40,13 +40,13 @@ Extension specifics (`packages/extensions/browsers`):
 
 ```bash
 make -C packages/extensions/browsers build     # Vite → typescript/dist/v2 + dist/v3
-make -C packages/extensions/browsers package   # + download/instagram-companion-v{2,3}.{zip,xpi,crx}
+make -C packages/extensions/browsers package   # + download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}
 make -C packages/extensions/browsers safari    # macOS Swift/Xcode wrapper package
 make -C packages/extensions/browsers lint-check# eslint without --fix
 ```
 
-Release asset names are `instagram-companion-v{2,3}.{zip,xpi,crx}` — keep
-`packages/landing/src/lib/downloads.ts` in sync.
+Release asset names are `@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}`
+— keep `packages/landing/src/lib/downloads.ts` in sync.
 
 Install the extension:
 

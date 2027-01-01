@@ -63,7 +63,7 @@ const DownloadsPage: FC = () => {
               </p>
               <code className="bg-neutral text-neutral-content block overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm">
                 git clone {GITHUB} && cd instagram.com && pnpm install && pnpm
-                --filter instagram-companion build
+                --filter @companion.instagram.com/browser build
               </code>
               <p className="text-base-content/50 mt-4 text-sm">
                 Releases:{' '}

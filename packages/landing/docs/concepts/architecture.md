@@ -49,9 +49,9 @@ background and is unit-tested under vitest/jsdom.
 
 One TypeScript source, Vite dual build: `typescript/dist/v3` (MV3) and
 `typescript/dist/v2` (MV2 for legacy Firefox). `make package` emits flat
-`download/instagram-companion-v{2,3}.{zip,xpi,crx}` artifacts; CI runs
-`web-ext lint` on the MV2 build. The Swift wrapper copies `typescript/dist/v3`
-into `swift/Resources` before packaging Safari.
+`download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}` artifacts; CI
+runs `web-ext lint` on the MV2 build. The Swift wrapper copies
+`typescript/dist/v3` into `swift/Resources` before packaging Safari.
 
 ## Permissions surface
 

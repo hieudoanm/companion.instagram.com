@@ -24,7 +24,7 @@ targets:
           destination: plugins
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.instagram-companion
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.@companion.instagram.com/browser
         PRODUCT_NAME: Instagram Companion
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
@@ -43,7 +43,7 @@ targets:
           - icons
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.instagram-companion.extension
+        PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.@companion.instagram.com/browser.extension
         PRODUCT_NAME: Instagram Companion Extension
         INFOPLIST_FILE: Extension/Info.plist
 schemes:

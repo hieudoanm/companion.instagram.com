@@ -65,8 +65,8 @@ make build        # produces typescript/dist/v2 (MV2) and typescript/dist/v3 (MV
 make package      # zip + xpi + crx → download/
 ```
 
-Artifacts are release-ready as `instagram-companion-v{2,3}.{zip,xpi,crx}` in
-`download/`.
+Artifacts are release-ready as
+`@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}` in `download/`.
 
 ## Develop
 

@@ -31,7 +31,7 @@ All WebExtension source lives under `packages/extensions/browsers/typescript`.
   (`ENTRY=content|background`, IIFE bundles in `typescript/.build`) and
   assembles `typescript/dist/v2` (MV2) + `typescript/dist/v3` (MV3). Packaging
   emits flat release artifacts as
-  `download/instagram-companion-v{2,3}.{zip,xpi,crx}`.
+  `download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}`.
 - **Browser workspace** — `packages/extensions/browsers/Makefile` only delegates
   into `typescript/` and `swift/`.
 - **Safari wrapper** — `swift/Makefile` refreshes the TypeScript build, copies
@@ -45,10 +45,10 @@ Dependency direction is artifact-based:
 
 ## Packages
 
-| Package                        | Role                                        |
-| ------------------------------ | ------------------------------------------- |
-| `packages/extensions/browsers` | Companion extension (`instagram-companion`) |
-| `packages/landing`             | Next.js 16 static site (@instagram/landing) |
+| Package                        | Role                                                      |
+| ------------------------------ | --------------------------------------------------------- |
+| `packages/extensions/browsers` | Companion extension (`@companion.instagram.com/browser`)  |
+| `packages/landing`             | Next.js 16 static site (@companion.instagram.com/landing) |
 
 ## Extension data flow
 

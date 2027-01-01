@@ -1,9 +1,9 @@
 # 11 — Deployment
 
 - **Extension:** `make package` →
-  `download/instagram-companion-v{2,3}.{zip,xpi,crx}` attached to GitHub
-  Releases; `scripts/install.sh` resolves them (`install-local.sh` builds from
-  source).
+  `download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}` attached to
+  GitHub Releases; `scripts/install.sh` resolves them (`install-local.sh` builds
+  from source).
 - **Landing:** `pnpm build` → `packages/landing/out` → GitHub Pages at
   `https://hieudoanm.github.io/companion.instagram.com/`
   (`basePath: /instagram.com`).

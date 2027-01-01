@@ -16,9 +16,9 @@
 
 ## Site & assets
 
-| Feature    | Description                                         |
-| ---------- | --------------------------------------------------- |
-| Landing    | Next.js static site: `/`, `/downloads`              |
-| Branding   | `assets/branding/svg` → PNG/ICO via scripts         |
-| Installers | `scripts/install.sh`, `install-local.sh`            |
-| Artifacts  | `download/instagram-companion-v{2,3}.{zip,xpi,crx}` |
+| Feature    | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| Landing    | Next.js static site: `/`, `/downloads`                           |
+| Branding   | `assets/branding/svg` → PNG/ICO via scripts                      |
+| Installers | `scripts/install.sh`, `install-local.sh`                         |
+| Artifacts  | `download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}` |

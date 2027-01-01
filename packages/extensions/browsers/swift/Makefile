@@ -1,7 +1,7 @@
 TYPESCRIPT_DIR = ../typescript
 V3 = $(TYPESCRIPT_DIR)/dist/v3
 ARTIFACTS = ../download
-NAME = instagram-companion
+NAME = @companion.instagram.com/browser
 SAFARI_APP = Instagram Companion
 SAFARI_IDENTITY ?= -
 
