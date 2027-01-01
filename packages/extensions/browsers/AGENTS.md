@@ -22,7 +22,7 @@ Firefox/browsers), plus a Swift/Xcode Safari wrapper.
 - `swift/` — SwiftUI host app, Safari web-extension handler and Xcode project
 - `swift/Resources/` — generated copy of `typescript/dist/v3`; do not edit it
 - `download/` — final shared release-ready artifacts:
-  `@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}` plus Safari zip
+  `instagram-companion-v{2,3}.{zip,xpi,crx}` plus Safari zip
 
 Dependency direction is artifact-based:
 `typescript/src → typescript/dist/v3 → swift/Resources → Safari .appex/.app`.
@@ -33,7 +33,7 @@ Run from `packages/extensions/browsers`:
 
 ```bash
 make build          # TypeScript vite x2 + assemble typescript/dist/v2 + dist/v3
-make package        # + download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}
+make package        # + download/instagram-companion-v{2,3}.{zip,xpi,crx}
 make safari         # refresh TypeScript build, copy to swift/Resources, xcodebuild
 ```
 

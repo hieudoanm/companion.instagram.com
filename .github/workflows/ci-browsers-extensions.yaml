@@ -73,7 +73,7 @@ jobs:
         run: pnpm exec web-ext lint --source-dir dist/v2
 
       # Artifacts are already release-named as
-      # download/@companion.instagram.com/browser-v{2,3}.{zip,xpi,crx}.
+      # download/instagram-companion-v{2,3}.{zip,xpi,crx}.
       - name: Package extension artifacts
         working-directory: packages/extensions/browsers/typescript
         run: make zip xpi crx

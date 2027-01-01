@@ -7,10 +7,10 @@ and story media — straight to your downloads folder. No account, no telemetry.
 
 ### Downloads
 
-| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Chromium (MV3)         | [@companion.instagram.com/browser-v3.crx](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/@companion.instagram.com/browser-v3.crx) · [@companion.instagram.com/browser-v3.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/@companion.instagram.com/browser-v3.zip) · [@companion.instagram.com/browser-v3.xpi](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/@companion.instagram.com/browser-v3.xpi) |
-| Firefox / legacy (MV2) | [@companion.instagram.com/browser-v2.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/@companion.instagram.com/browser-v2.zip)                                                                                                                                                                                                                                                                                                                                       |
+| Browser                | Assets                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Chromium (MV3)         | [instagram-companion-v3.crx](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.crx) · [instagram-companion-v3.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.zip) · [instagram-companion-v3.xpi](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v3.xpi) |
+| Firefox / legacy (MV2) | [instagram-companion-v2.zip](https://github.com/hieudoanm/companion.instagram.com/releases/latest/download/instagram-companion-v2.zip)                                                                                                                                                                                                                                                                                   |
 
 Or install from the command line:
 
@@ -21,12 +21,11 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.instagram.com/m
 
 ### Install
 
-- **Chrome/Edge/Brave** — drag `@companion.instagram.com/browser-v3.crx` onto
-  `chrome://extensions`, or unzip `@companion.instagram.com/browser-v3.zip` and
-  _Load unpacked_.
+- **Chrome/Edge/Brave** — drag `instagram-companion-v3.crx` onto
+  `chrome://extensions`, or unzip `instagram-companion-v3.zip` and _Load
+  unpacked_.
 - **Firefox** — open `about:debugging` → _This Firefox_ → _Load Temporary
-  Add-on_ → pick `@companion.instagram.com/browser-v3.xpi` (or `-v2.zip` for
-  legacy).
+  Add-on_ → pick `instagram-companion-v3.xpi` (or `-v2.zip` for legacy).
 
 ### Links
 

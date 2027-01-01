@@ -15,7 +15,7 @@ usage() {
 Usage: install.sh [--chrome|--firefox|--legacy|--all] [DEST]
 
   --chrome     Download and unpack the MV3 extension
-               (@companion.instagram.com/browser-v3.zip) for
+               (instagram-companion-v3.zip) for
                Chrome/Edge/Chromium (default)
   --firefox    Download the MV3 extension (.xpi) for Firefox ≥ 109
   --legacy     Download the MV2 extension (.zip) for older browsers
@@ -55,14 +55,14 @@ download() { # url dest
 # --- Chrome/Edge/Chromium (MV3 .zip, unpacked) ------------------------------
 install_chrome() {
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/@companion.instagram.com/browser/chrome-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/chrome-extension"
   mkdir -p "$dir"
   local tmp
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  download "$BASE_URL/@companion.instagram.com/browser-v3.zip" \
-    "$tmp/@companion.instagram.com/browser-v3.zip"
-  unzip -q -o "$tmp/@companion.instagram.com/browser-v3.zip" -d "$dir"
+  download "$BASE_URL/instagram-companion-v3.zip" \
+    "$tmp/instagram-companion-v3.zip"
+  unzip -q -o "$tmp/instagram-companion-v3.zip" -d "$dir"
   log "Unpacked extension to $dir"
   cat <<EOF
 
@@ -79,14 +79,14 @@ install_firefox() {
   local dir="$DEST"
   [ -z "$dir" ] && dir="$HOME/Downloads"
   mkdir -p "$dir"
-  download "$BASE_URL/@companion.instagram.com/browser-v3.xpi" \
-    "$dir/@companion.instagram.com/browser-v3.xpi"
+  download "$BASE_URL/instagram-companion-v3.xpi" \
+    "$dir/instagram-companion-v3.xpi"
   cat <<EOF
 
 Next steps (Firefox ≥ 109):
   1. Open about:debugging#/runtime/this-firefox
   2. Click "Load Temporary Add-on…" and pick:
-       $dir/@companion.instagram.com/browser-v3.xpi
+       $dir/instagram-companion-v3.xpi
   For a permanent install, the .xpi must be signed — self-hosted unsigned
   extensions are not accepted by release Firefox.
 EOF
@@ -95,14 +95,14 @@ EOF
 # --- Legacy browsers (MV2 .zip, unpacked) ------------------------------------
 install_legacy() {
   local dir="$DEST"
-  [ -z "$dir" ] && dir="$HOME/.local/share/@companion.instagram.com/browser/legacy-extension"
+  [ -z "$dir" ] && dir="$HOME/.local/share/instagram-companion/legacy-extension"
   mkdir -p "$dir"
   local tmp
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  download "$BASE_URL/@companion.instagram.com/browser-v2.zip" \
-    "$tmp/@companion.instagram.com/browser-v2.zip"
-  unzip -q -o "$tmp/@companion.instagram.com/browser-v2.zip" -d "$dir"
+  download "$BASE_URL/instagram-companion-v2.zip" \
+    "$tmp/instagram-companion-v2.zip"
+  unzip -q -o "$tmp/instagram-companion-v2.zip" -d "$dir"
   log "Unpacked MV2 extension to $dir"
   cat <<EOF
 

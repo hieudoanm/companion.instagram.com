@@ -15,9 +15,9 @@ import { createLogger } from '@/shared/logger';
 
 const log = createLogger('Background:');
 
-const MENU_IMAGE_ID = '@companion.instagram.com/browser-image';
-const MENU_VIDEO_ID = '@companion.instagram.com/browser-video';
-const MENU_POST_ID = '@companion.instagram.com/browser-post';
+const MENU_IMAGE_ID = 'instagram-companion-image';
+const MENU_VIDEO_ID = 'instagram-companion-video';
+const MENU_POST_ID = 'instagram-companion-post';
 const INSTAGRAM_MATCHES = [
   'https://www.instagram.com/*',
   'https://instagram.com/*',

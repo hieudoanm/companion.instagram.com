@@ -1,9 +1,9 @@
 # packages/extensions — Instagram Companion browser extension
 
-`@companion.instagram.com/browser` — Instagram Companion media downloader plus
-feed cleanup. Vite + TypeScript, MV3 (Chromium/Firefox ≥ 109) + MV2 (legacy
-Firefox/browsers) from one sourcebase, vitest, plus a Swift/Xcode Safari
-wrapper. See `browsers/AGENTS.md` for details.
+`instagram-companion` — Instagram Companion media downloader plus feed cleanup.
+Vite + TypeScript, MV3 (Chromium/Firefox ≥ 109) + MV2 (legacy Firefox/browsers)
+from one sourcebase, vitest, plus a Swift/Xcode Safari wrapper. See
+`browsers/AGENTS.md` for details.
 
 ## Features
 

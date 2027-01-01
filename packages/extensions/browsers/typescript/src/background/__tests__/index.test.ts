@@ -143,19 +143,19 @@ describe('background entrypoint', () => {
     expect(harness.contextMenusCreate).toHaveBeenCalledTimes(6);
     expect(harness.contextMenusCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        id: '@companion.instagram.com/browser-image',
+        id: 'instagram-companion-image',
         contexts: ['image'],
       })
     );
     expect(harness.contextMenusCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        id: '@companion.instagram.com/browser-video',
+        id: 'instagram-companion-video',
         contexts: ['video'],
       })
     );
     expect(harness.contextMenusCreate).toHaveBeenCalledWith(
       expect.objectContaining({
-        id: '@companion.instagram.com/browser-post',
+        id: 'instagram-companion-post',
         contexts: ['page', 'image', 'video'],
       })
     );
@@ -176,10 +176,7 @@ describe('background entrypoint', () => {
       }
     );
 
-    harness.clickListeners[0](
-      clickInfo('@companion.instagram.com/browser-image'),
-      tab()
-    );
+    harness.clickListeners[0](clickInfo('instagram-companion-image'), tab());
     await flushAsync();
 
     expect(harness.tabsSendMessage).toHaveBeenCalledWith(
@@ -199,7 +196,7 @@ describe('background entrypoint', () => {
     const harness = await setupBackground();
 
     harness.clickListeners[0](
-      clickInfo('@companion.instagram.com/browser-video', {
+      clickInfo('instagram-companion-video', {
         srcUrl: 'https://cdn.example.com/extensionless-video',
         mediaType: 'video',
       }),
@@ -224,7 +221,7 @@ describe('background entrypoint', () => {
     const harness = await setupBackground();
 
     harness.clickListeners[0](
-      clickInfo('@companion.instagram.com/browser-post', {
+      clickInfo('instagram-companion-post', {
         srcUrl: 'https://cdn.example.com/fallback.png',
       }),
       tab()
@@ -245,18 +242,12 @@ describe('background entrypoint', () => {
     const harness = await setupBackground();
     harness.storageGet.mockResolvedValue({ [ENABLED_KEY]: false });
 
-    harness.clickListeners[0](
-      clickInfo('@companion.instagram.com/browser-image'),
-      tab()
-    );
+    harness.clickListeners[0](clickInfo('instagram-companion-image'), tab());
     await flushAsync();
     harness.storageGet.mockResolvedValue({ [ENABLED_KEY]: true });
-    harness.clickListeners[0](
-      clickInfo('@companion.instagram.com/browser-image'),
-      {
-        id: undefined,
-      } as chrome.tabs.Tab
-    );
+    harness.clickListeners[0](clickInfo('instagram-companion-image'), {
+      id: undefined,
+    } as chrome.tabs.Tab);
     await flushAsync();
 
     expect(harness.tabsSendMessage).not.toHaveBeenCalled();

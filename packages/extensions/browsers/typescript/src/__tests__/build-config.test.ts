@@ -63,7 +63,7 @@ describe('build packaging configuration', () => {
       };
       expect(manifest.name).toBe('Instagram Companion');
       expect(manifest.browser_specific_settings?.gecko?.id).toBe(
-        '@companion.instagram.com/browser@hieudoanm.github.io'
+        'instagram-companion@hieudoanm.github.io'
       );
     }
   });

@@ -1,5 +1,5 @@
 {
-  "name": "@companion.instagram.com/browser",
+  "name": "instagram-companion",
   "version": "0.0.1",
   "private": true,
   "description": "Instagram Companion browser extension — right-click or use the context menu to download media from Instagram posts.",

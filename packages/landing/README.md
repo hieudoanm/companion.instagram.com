@@ -1,4 +1,4 @@
-# @companion.instagram.com/landing
+# @instagram/landing
 
 Static landing site for
 [instagram.com](https://hieudoanm.github.io/companion.instagram.com/) — promotes
