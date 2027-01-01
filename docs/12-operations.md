@@ -57,4 +57,5 @@ shared by the Makefile, install scripts, and
   current instagram.com DOM.
 - Video misses: confirm the `<video>` exposes an http(s) source
   (currentSrc/src/`<source>`); blob-only videos can't be downloaded.
-- Landing: `pnpm --filter @instagram/landing dev` → `/companion.instagram.com/`.
+- Landing: `pnpm --filter @companion.instagram.com/landing dev` →
+  `/companion.instagram.com/`.
